@@ -279,10 +279,10 @@ impl Sld {
 
         // Shadow sits behind the sprite: composite it first (if present) so the
         // main graphics draw over it.
-        if let Some(sh) = frame.layers.iter().find(|l| l.kind == LayerKind::Shadow) {
-            if let Some(shadow) = decode_shadow_layer(data, sh.data_range.start) {
-                composite_shadow(&mut canvas, &shadow);
-            }
+        if let Some(sh) = frame.layers.iter().find(|l| l.kind == LayerKind::Shadow)
+            && let Some(shadow) = decode_shadow_layer(data, sh.data_range.start)
+        {
+            composite_shadow(&mut canvas, &shadow);
         }
 
         let layer = decode_color_layer(data, main.data_range.start)
