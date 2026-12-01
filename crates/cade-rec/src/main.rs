@@ -73,8 +73,20 @@ fn summary(paths: &[String]) -> ExitCode {
                         .collect()
                 };
                 println!("  top commands   {}", top.join("  "));
-                if let Some(op) = s.tail_op {
-                    println!("  postgame tail  op {op}");
+                if let Some(pg) = &s.postgame {
+                    if let Some(wt) = pg.world_time_ms {
+                        println!("  engine time    {:.1} min ({wt} ms)", wt as f64 / 60_000.0);
+                    }
+                    for lb in &pg.leaderboards {
+                        let ratings: Vec<String> = lb
+                            .entries
+                            .iter()
+                            .map(|e| format!("P{}:{}", e.player_num, e.rating))
+                            .collect();
+                        println!("  leaderboard {}  {}", lb.id, ratings.join("  "));
+                    }
+                } else if let Some(op) = s.tail_op {
+                    println!("  postgame tail  op {op} (not a leaderboard block)");
                 }
             }
             Err(e) => {

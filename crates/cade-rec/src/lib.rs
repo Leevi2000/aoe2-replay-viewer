@@ -19,6 +19,7 @@ pub mod analysis;
 pub mod body;
 pub mod command;
 pub mod container;
+pub mod postgame;
 
 use body::{Body, Operation};
 use container::Container;
@@ -76,6 +77,9 @@ pub struct Summary {
     pub action_histogram: Vec<(u8, u64)>,
     /// The op id that began the postgame/saved-chapter tail, if the body had one.
     pub tail_op: Option<u32>,
+    /// Parsed postgame block (duration, leaderboard ratings), when the tail was
+    /// a postgame block (op 6) and decoded.
+    pub postgame: Option<postgame::Postgame>,
     /// True when the body ended before any gameplay was recorded — an aborted
     /// game (dropped at the load screen). The header is still valid; there is
     /// simply nothing to analyse.
@@ -170,8 +174,13 @@ fn summarise(body_bytes: &[u8]) -> Result<Summary, body::Error> {
             Operation::Viewlock { .. } => s.viewlock_count += 1,
             Operation::Chat(msg) => s.chat.push(String::from_utf8_lossy(msg).into_owned()),
             Operation::Start => {}
-            Operation::Tail { op_id, .. } => {
+            Operation::Tail { op_id, rest } => {
                 s.tail_op = Some(op_id);
+                // op 6 is the postgame block; `rest` starts with the op id, so
+                // the block proper begins 4 bytes in.
+                if op_id == 6 {
+                    s.postgame = rest.get(4..).and_then(postgame::parse);
+                }
                 break;
             }
         }
