@@ -71,8 +71,27 @@ replaced by `cade-rec` as the data backbone.
   cleanly** (7845 minutes of games). Gives duration, APM, command histogram,
   chat. Next layer (not done): per-command decoding for per-player APM and
   build orders.
-- Next unblocked: `cade-assets` (DRS/SLD/SMX sprite decode), and the per-command
-  decoder on top of `cade-rec`.
+- `crates/cade-rec` command/analysis/postgame — **done**: per-player APM/eAPM,
+  build-order timeline, age/resign timings, and leaderboard ratings. Postgame
+  world-time matches sync-duration within 1 tick across 161/161 files. CLI:
+  `summary`, `players`, `timeline`. (Decoded ids verified: villager 83, house
+  70, mill 562.)
+- `crates/cade-assets` SLD — **done (structural)**: parses header/frames/layers
+  for all DE sprites; 97.1% of the 7743 `.sld` files walk to exact EOF, the rest
+  catalogued (a zero-byte file + an uncharacterised animal/shadow frame variant).
+  CLI: `sld`, `verify`.
+
+### Open next steps (need a decision or are larger)
+
+- **id → name mapping** (unit/building/tech → "Villager"/"House"/"Feudal Age").
+  Needs either a full genie `.dat` parse or vetted community reference data —
+  a wrong mapping produces *misleading* labels, so this wants a sourcing
+  decision rather than an unsupervised guess. Highest-value for readable stats.
+- **SLD pixel decode** (DXT1/DXT4 + 4×4 block command arrays) — the next chunk
+  of the renderer; needs visual verification, so best done interactively.
+- **SLD animal/shadow frame variant** — the ~3% that fail structural parse.
+- **Header player struct** (names, civs, map) — fragile/version-sensitive;
+  player *names* extract cleanly via the `60 0a` string marker, civs do not.
 
 
 Prerequisite reading: [FINDINGS.md](FINDINGS.md). The short version: the game
