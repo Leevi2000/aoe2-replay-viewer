@@ -34,12 +34,12 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  struct Entry { std::string internal; int str_id; };
+  struct Entry { std::string internal; int str_id; int standing_graphic; };
   std::map<int, Entry> units; // union across civs, first seen per id
   for (auto &civ : df.Civs)
     for (auto &u : civ.Units)
       if (u.ID >= 0 && !units.count(u.ID))
-        units[u.ID] = Entry{u.Name, u.LanguageDLLName};
+        units[u.ID] = Entry{u.Name, u.LanguageDLLName, u.StandingGraphic.first};
 
   std::ofstream o(argv[2]);
   o << "{\n  \"version\": \"" << esc(df.FileVersion) << "\",\n";
@@ -47,7 +47,8 @@ int main(int argc, char **argv) {
   bool first = true;
   for (auto &[id, e] : units) {
     o << (first ? "" : ",") << "\n    \"" << id << "\": {\"internal\": \""
-      << esc(e.internal) << "\", \"str\": " << e.str_id << "}";
+      << esc(e.internal) << "\", \"str\": " << e.str_id
+      << ", \"gfx\": " << e.standing_graphic << "}";
     first = false;
   }
   o << "\n  },\n  \"techs\": {";
@@ -57,6 +58,15 @@ int main(int argc, char **argv) {
     if (t.Name.empty() && t.LanguageDLLName == 7000) continue;
     o << (first ? "" : ",") << "\n    \"" << i << "\": {\"internal\": \""
       << esc(t.Name) << "\", \"str\": " << t.LanguageDLLName << "}";
+    first = false;
+  }
+  o << "\n  },\n  \"graphics\": {";
+  first = true;
+  for (size_t i = 0; i < df.Graphics.size(); ++i) {
+    auto &g = df.Graphics[i];
+    if (g.ID < 0) continue;
+    o << (first ? "" : ",") << "\n    \"" << g.ID << "\": {\"name\": \""
+      << esc(g.Name) << "\", \"file\": \"" << esc(g.FileName) << "\", \"slp\": " << g.SLP << "}";
     first = false;
   }
   o << "\n  }\n}\n";

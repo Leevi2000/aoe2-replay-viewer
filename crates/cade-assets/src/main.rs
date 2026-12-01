@@ -24,6 +24,7 @@ fn main() -> ExitCode {
         "sld" if rest.len() == 1 => dump(&rest[0]),
         "render" if rest.len() == 3 => render(&rest[0], &rest[1], &rest[2], None),
         "render" if rest.len() == 4 => render(&rest[0], &rest[1], &rest[2], Some(&rest[3])),
+        "render-unit" if rest.len() == 4 => render_unit(&rest[0], &rest[1], &rest[2], &rest[3]),
         "verify" if rest.len() == 1 => verify(Path::new(&rest[0])),
         _ => {
             eprintln!("{USAGE}");
@@ -32,7 +33,23 @@ fn main() -> ExitCode {
     }
 }
 
-const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets render <file.sld> <frame> <out.png> [playercolor.pal]\n  cade-assets verify <dir>";
+const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets render <file.sld> <frame> <out.png> [playercolor.pal]\n  cade-assets render-unit <unit_id> <graphics_dir> <out.png> <playercolor.pal>\n  cade-assets verify <dir>";
+
+/// Resolve a unit id to its sprite file and render frame 0, demonstrating the
+/// full chain: unit id → `.sld` → decoded, player-coloured image.
+fn render_unit(id_arg: &str, graphics_dir: &str, out: &str, pal_path: &str) -> ExitCode {
+    let Ok(id) = id_arg.parse::<i16>() else {
+        eprintln!("unit id must be a number, got {id_arg:?}");
+        return ExitCode::from(2);
+    };
+    let Some(file) = cade_assets::sprites::unit_sprite_file(id) else {
+        eprintln!("unit {id} has no standing sprite in the table");
+        return ExitCode::FAILURE;
+    };
+    let path = Path::new(graphics_dir).join(&file);
+    println!("unit {id} → {file}");
+    render(&path.to_string_lossy(), "0", out, Some(pal_path))
+}
 
 fn render(path: &str, frame_arg: &str, out: &str, pal_path: Option<&str>) -> ExitCode {
     let Ok(frame_idx) = frame_arg.parse::<usize>() else {

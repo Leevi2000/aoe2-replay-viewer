@@ -8,3 +8,4 @@
 pub mod dxt;
 pub mod palette;
 pub mod sld;
+pub mod sprites;
