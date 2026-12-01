@@ -143,6 +143,14 @@ fn clock(ms: u64) -> String {
     format!("{}:{:02}", ms / 60_000, (ms % 60_000) / 1000)
 }
 
+/// Building ids share the unit namespace but arrive as u32 in Build commands.
+fn unit_label_u32(id: u32) -> String {
+    match i16::try_from(id) {
+        Ok(i) => cade_rec::names::unit_label(i),
+        Err(_) => format!("building {id}"),
+    }
+}
+
 fn timeline(path: &str) -> ExitCode {
     use cade_rec::analysis::EventKind;
     let r = match load(path) {
@@ -163,10 +171,16 @@ fn timeline(path: &str) -> ExitCode {
     for e in &a.events {
         let desc = match &e.kind {
             EventKind::AgeUp(age) => format!("age up → {}", age.name()),
-            EventKind::Research { technology_id } => format!("research tech {technology_id}"),
-            EventKind::Build { building_id } => format!("build {building_id}"),
-            EventKind::Make { unit_id } => format!("make unit {unit_id}"),
-            EventKind::Queue { unit_id, amount } => format!("queue {amount}× unit {unit_id}"),
+            EventKind::Research { technology_id } => {
+                format!("research {}", cade_rec::names::tech_label(*technology_id))
+            }
+            EventKind::Build { building_id } => {
+                format!("build {}", unit_label_u32(*building_id))
+            }
+            EventKind::Make { unit_id } => format!("make {}", cade_rec::names::unit_label(*unit_id)),
+            EventKind::Queue { unit_id, amount } => {
+                format!("queue {amount}× {}", cade_rec::names::unit_label(*unit_id))
+            }
             EventKind::Resign => "resign".to_string(),
         };
         println!("  {:>6}  P{}  {desc}", clock(e.time_ms), e.player_id);

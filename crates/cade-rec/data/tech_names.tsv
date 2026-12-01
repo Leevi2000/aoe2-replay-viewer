@@ -1,0 +1,1367 @@
+# id	name — generated from empires2_x2_p1_TO_MODIFY.dat (VER 8.9) via LanguageDLLName -> key-value-strings-utf8.txt
+0	New Research
+1	Tarkan (make avail)
+2	Elite Tarkan
+3	Yeomen
+4	Holcans
+5	Furor Celtica
+6	Drill
+7	Citadels
+8	Town Watch
+9	Zealotry
+10	Artillery
+11	Crenellations
+12	Crop Rotation
+13	Heavy Plow
+14	Horse Collar
+15	Guilds
+16	Anarchy
+17	Banking
+18	[SCEN] Move Huskarl
+19	Cartography
+20	Auto upgrade Scout Feudal Age
+21	Atheism
+22	Loom
+23	Coinage
+24	Garland Wars
+25	STBL (make avail)
+26	Plumed Archer (make avail)
+27	Elite Plumed Archer
+28	Bimaristan
+29	C-Bonus, +5 monk HP
+30	C-Bonus, +5 monk HP
+31	C-Bonus, +5 monk HP
+32	C-Bonus, +5 monk HP
+33	C-Bonus, +5 monk HP
+34	Medium Warships
+35	Heavy Warships
+36	C-Bonus, +5 monk HP
+37	Cannon Galleon
+38	C-Bonus, +5 monk HP
+39	Husbandry
+40	C-Bonus, +5 monk HP
+41	C-Bonus, +5 monk HP
+42	C-Bonus, +1 inf attk
+43	C-Bonus, +1 inf attk
+44	C-Bonus, +1 inf attk
+45	Faith
+46	Devotion
+47	Chemistry
+48	Caravan
+49	Bogsveigar
+50	Masonry
+51	Architecture
+52	Rocketry
+53	C-Bonus, -20% archer cost
+54	Treadmill Crane
+55	Gold Mining
+56	C-Bonus, -30% archer cost
+57	C-Bonus, Parthian Tactics age and cost
+58	Conquistador (make avail)
+59	Kataparuto
+60	Elite Conquistador
+61	Logistica
+62	C-Bonus, Cavalry gold
+63	Keep
+64	Bombard Tower
+65	Gillnets
+66	C-Bonus, +5 monk HP
+67	Forging
+68	Iron Casting
+69	C-Bonus, +2 vs Animals
+70	C-Bonus, start with eagle
+71	Walls HP castle age
+72	Palisade Walls HP feudal age
+73	New Research
+74	Scale Mail Armor
+75	Blast Furnace
+76	Chain Mail Armor
+77	Plate Mail Armor
+78	[FTT] Enable Regionals
+79	Disable Regionals
+80	Plate Barding Armor
+81	Scale Barding Armor
+82	Chain Barding Armor
+83	Bearded Axe
+84	Missionary (avail)
+85	Hand Cannon
+86	New Research
+87	Spearman (make avail)
+88	New Research
+89	New Research
+90	Tracking
+91	New Research
+92	New Research
+93	Ballistics
+94	Scorpion
+95	C-Bonus: free Hussars
+96	Capped Ram
+97	New Research
+98	Elite Skirmisher
+99	Skirmisher (make avail)
+100	Crossbowman
+101	Feudal Age
+102	Castle Age
+103	Imperial Age
+104	Dark Age
+105	New Research
+106	Shadow Blacksmith -- Age One
+107	Shadow Church -- Age One
+108	Shadow Dock -- Age One
+109	Farm -- Age One
+110	Shadow Mill -- Age One
+111	New Research
+112	Fishing Ship
+113	Dupl. Castle Age
+114	Spearman
+115	Dupl. Imperial Age
+116	Villager
+117	Disable Spies (Regicide only)
+118	TC -- Age One
+119	New Research
+120	Shadow Node for Age Two
+121	[FTT] Adjust Regionals Positions
+122	Shadow Barracks -- Age Two
+123	Shadow Blacksmith -- Age Two
+124	Shadow Church -- Age Two
+125	Shadow Dock -- Age Two
+126	Shadow Farm -- Age Two
+127	Watch Tower (make avail)
+128	Shadow Market -- Age Two
+129	Shadow Mill -- Age Two
+130	Stable -- Age Two
+131	Shadow Trade Wksp -- Age Two
+132	Shadow Archery Rg -- Age Two
+133	New Research
+134	Archery Rg Upgrade -- Age Two
+135	Shadow Node for Age Three
+136	New Research
+137	Castle -- Age Three
+138	ShadowSiege Wrksp -- Age Three
+139	New Research
+140	Guard Tower
+141	New Research
+142	Shadow Node for Age Four
+143	Shadow Tower -- Age Four
+144	Wonder Plans
+145	New Research
+146	Shadow University -- Age Three
+147	ARRG (make avail)
+148	MRKT TDWS (make avail)
+149	Siege Wksp (make avail)
+150	Univ (make avail)
+151	Archer (make avail)
+152	C-Bonus, Military cost -15%
+153	C-Bonus, Military cost -20%
+154	C-Bonus, Military cost -25%
+155	C-Bonus, Military cost -30%
+156	C-Bonus, TC Wood cost
+157	Monk (make avail)
+158	C-Bonus, TC Stone cost
+159	C-Bonus, TC constr time
+160	Swordsman (make avail)
+161	Trade Cart (make avail)
+162	Bat Ram (make avail)
+163	New Research
+164	New Research
+165	New Research
+166	Knight (make avail)
+167	New Research
+168	New Research
+169	New Research
+170	New Research
+171	New Research
+172	Bombard (make avail)
+173	New Research
+174	New Research
+175	Paladin (make avail)
+176	New Research
+177	New Research
+178	All Ages
+179	New Research
+180	Cog
+181	New Research
+182	Gold Shaft Mining
+183	New Research
+184	New Research
+185	New Research
+186	C-Bonus, Tech reward
+187	R TC (make avail)
+188	Bombard Cannon
+189	Wall 2 (make avail)
+190	C-Bonus, CA vs Archers
+191	New Research
+192	Cav Archer (make avail)
+193	New Research
+194	Fortified Wall
+195	New Research
+196	New Research
+197	Pikeman
+198	New Research
+199	Fletching
+200	Bodkin Arrow
+201	Bracer
+202	Double-Bit Axe
+203	Bow Saw
+204	Scout (make avail)
+205	New Research
+206	New Research
+207	Long Swordsman
+208	New Research
+209	Cavalier
+210	Church (make avail)
+211	Padded Archer Armor
+212	Leather Archer Armor
+213	Wheelbarrow
+214	New Research
+215	Squires
+216	Farms (make avail)
+217	Two-Handed Swordsman
+218	Heavy Cavalry Archer
+219	Ring Archer Armor
+220	Barracks (make avail)
+221	Two-Man Saw
+222	Man-at-Arms
+223	C-Bonus, +50f +50w
+224	C-Bonus, +50g
+225	C-Bonus, -100w
+226	C-Bonus, -200f -50w
+227	C-Bonus, -50f
+228	C-Bonus, +100s
+229	New Research
+230	Block Printing
+231	Sanctity
+232	Chinese team bonus
+233	Illumination
+234	Conversion enabler
+235	Make Camels Available
+236	Heavy Camel Rider
+237	Arbalester
+238	C-Bonus, Start w/ Horse
+239	Heavy Scorpion
+240	Make Scout Ship Avail
+241	C-Bonus, Disable Horse
+242	C-Bonus, Disable Horse2
+243	Make Fire Galley Avail
+244	Heavy Demolition Ship
+245	New Research
+246	Fast Fire Ship
+247	New Research
+248	New Research
+249	Hand Cart
+250	New Research
+251	New Research
+252	Fervor
+253	New Research
+254	Light Cavalry
+255	Siege Ram
+256	Trebuchet
+257	Onager
+258	Shadow Saw Mill 1
+259	Post-TC +50f +50w
+260	Post-TC +50g
+261	Post-TC +100s
+262	Samurai (make avail)
+263	Longbow (make avail)
+264	Champion
+265	Paladin
+266	Castle built
+267	Cataphract (make avail)
+268	Chu-Ko-Nu (make avail)
+269	Mameluke (make avail)
+270	Berserker (make avail)
+271	Jannisary (make avail)
+272	Longboat (make avail)
+273	Mobile Siege Unit (make avail)
+274	War Elephant (make avail)
+275	Throwing Axemen (make avail)
+276	Teutonic Knight (make avail)
+277	Woad Berserker (make avail)
+278	Stone Mining
+279	Stone Shaft Mining
+280	Town Patrol
+281	Blacksmith (make avail)
+282	Mine has been built
+283	C-Bonus, Building HP x1.5
+284	C-Bonus, Skirms Pikes cost -25%
+285	C-Bonus, Free Chemistry
+286	C-Bonus, Light Cavalry +20% HP + BL
+287	C-Bonus, Light Cavalry +30% HP + BL
+288	C-Bonus, Light Cavalry +20% HP
+289	[EW] Remove hun houses
+290	C-Bonus, Cavalry +20% HP
+291	Donjon built
+292	Krepost built
+293	New Research
+294	New Research
+295	Cuman Siege Workshop built
+296	New Research
+297	New Research
+298	Feudal Age start
+299	C-Bonus, Sheep annex HP
+300	C-Bonus, Mining +25%
+301	C-Bonus, Gunpowder +25% HP
+302	C-Bonus, Start w/ 6 villagers
+303	C-Bonus, Extra sheep from TC
+304	C-Bonus, Techs -15% cost
+305	C-Bonus, Sheep from second TC
+306	C-Bonus, Better Fishing Ships
+307	Shadow TC Annex
+308	Shadow TC Foundation
+309	Castle Age start
+310	C-Bonus, Sheep bonus age3 start
+311	Imperial Age start
+312	C-Bonus, Camels +25% HP
+313	New Research
+314	C-Bonus, Cheap Farms
+315	Conscription
+316	Redemption
+317	Convert Ships
+318	New Research
+319	Atonement
+320	Siege Onager
+321	Sappers
+322	Murder Holes
+323	Exclude Age2 from tech reward
+324	Exclude Age3 from tech reward
+325	C-Bonus, Castle 15% cheaper
+326	Exclude Age4 from tech reward
+327	C-Bonus, Inf v Building Age2
+328	C-Bonus, Inf v Building Age3
+329	C-Bonus, Inf v Building Age4
+330	C-Bonus, Castle 25% cheaper
+331	New Research
+332	Outpost (make avail)
+333	C-Bonus, Tower Arrows
+334	C-Bonus, Inf Cav +1 armor Age3
+335	C-Bonus, Inf Cav +1 armor Age4
+336	C-Bonus, TC + Atk
+337	C-Bonus, Spr Xport Ship
+338	New Research
+339	C-Bonus, Ship LOS
+340	C-Bonus, Gather Price
+341	C-Bonus, Inf Attack Spd
+342	C-Bonus, TC Productivity
+343	C-Bonus, Instant Loom
+344	C-Bonus, Infantry Cost -15%
+345	C-Bonus, Unit Cost 35%
+346	C-Bonus, Unit Cost 50%
+347	C-Bonus, Monk Heal Range
+348	New Research
+349	C-Bonus, Super Dock
+350	C-Bonus, Tec Cost
+351	C-Bonus, Tec Cost
+352	C-Bonus, Tec Cost
+353	C-Bonus, Tower Arrows
+354	Turk Castle
+355	C-Bonus, Market
+356	New Research
+357	Fish Trap (make avail)
+358	Mangonel
+359	Sub-Shadow Age4
+360	Elite Longbowman
+361	Elite Cataphract
+362	Elite Chu Ko Nu
+363	Elite Throwing Axeman
+364	Elite Teutonic Knight
+365	Elite Huskarl
+366	Elite Samurai
+367	Elite War Elephant
+368	Elite Mameluke
+369	Elite Janissary
+370	Elite Woad Raider
+371	Elite Mangudai
+372	Elite Longship
+373	Shipwright
+374	Careening
+375	Dry Dock
+376	Elite Cannon Galleon
+377	Siege Engineers
+378	Xolotl (make avail) Ande
+379	Hoardings
+380	Heated Shot
+381	C-Bonus, 1/2 TCs
+382	C-Bonus, +1 Archer range
+383	C-Bonus, +25% Shepherd
+384	Eagle Warrior
+385	C-Bonus, Lumberjacks 15% faster
+386	C-Bonus, Siege fire rate
+387	Upgrade Eagle in Age3
+388	C-Bonus, Light Cavalry +30% HP
+389	C-Bonus, Hunters 40% faster
+390	C-Bonus, Units cost less wood
+391	C-Bonus, Inf +20% HP
+392	C-Bonus, Free Wheel
+393	C-Bonus, Infantry +5% speed
+394	None
+395	C-Bonus, Warship cost age2
+396	C-Bonus, +50% Demo HP
+397	C-Bonus, Navy attack speed
+398	Elite Berserk
+399	Berserk
+400	C-Bonus, Free Hand Cart
+401	C-Bonus, +15% farmers
+402	C-Bonus, Hunting bonuses
+403	C-Bonus, archer range +1
+404	C-Bonus, Galley +20% fire
+405	C-Bonus, Dominant LOS
+406	C-Bonus, +10 pop
+407	Monk Ranged Heal
+408	Spies/Treason
+409	C-Bonus, TC and Dock work rate
+410	New Research
+411	New Research
+412	New Research
+413	New Research
+414	New Research
+415	C-Bonus, Inf +15% HP
+416	C-Bonus, Inf +20% HP
+417	C-Bonus, Bld +20%
+418	C-Bonus, Bld +30%
+419	C-Bonus, Bld +40%
+420	C-Bonus
+421	C-Bonus
+422	C-Bonus
+423	C-Bonus
+424	C-Bonus
+425	C-Bonus Chinese TC POP
+426	Petard (make avail)
+427	Genitour (make avail)
+428	Hussar
+429	Halberdier
+430	Elite Genitour
+431	Jaguar Man
+432	Elite Jaguar Warrior
+433	Eagle Warrior (make avail)
+434	Elite Eagle Warrior
+435	Bloodlines
+436	Parthian Tactics
+437	Thumb Ring
+438	Theocracy
+439	Heresy
+440	Supremacy
+441	Herbal Medicine
+442	New Research
+443	New Research
+444	New Research
+445	Shinkichon
+446	Huskarl (make avail)
+447	Turtle Ship (make avail)
+448	Elite Turtle Ship
+449	War Wagon
+450	Elite War Wagon
+451	C-Bonus, Archer armor free
+452	C-Bonus, Light cavalry +1P armor
+453	C-Bonus, Foragers generate wood
+454	Counterweights
+455	Detinets
+456	C-Bonus, +5 monk HP
+457	Perfusion
+458	C-Bonus, 35% CA
+459	C-Bonus, 40% CA
+460	Atlatl
+461	Warwolf
+462	Great Wall
+463	Chieftains
+464	Greek Fire
+465	Greek Fire + Chemistry
+466	C-Bonus Free War Galley
+467	Genoese Bow (make avail)
+468	Elite Genoese Crossbowman
+469	[SCEN] Move Tarkan
+470	Wonder Built
+471	Magyar Huszar (make avail)
+472	Elite Magyar Huszar
+473	C-Bonus Lcav Cheaper
+474	C-Bonus Vil Forging
+475	C-Bonus Vil Iron Casting
+476	C-Bonus Vil Blast Furnace
+477	C-Bonus Vil Scale Armor
+478	C-Bonus Vil Chain Armor
+479	C-Bonus Vil Plate Armor
+480	Elephant Archer (make avail)
+481	Elite Elephant Archer
+482	Stronghold
+483	Marauders
+484	Yasama
+485	Hul'che Javelineers
+486	Eupseong
+487	Nomads
+488	Kamandaran
+489	Ironclad
+490	Madrasah
+491	Sipahi
+492	Inquisition
+493	Chivalry
+494	Pavise
+495	C-Bonus, Houses +5 pop
+496	C-Bonus, Villager cost Age1
+497	C-Bonus, Villager cost Age2
+498	C-Bonus, Villager cost Age3
+499	Silk Road
+500	C-Bonus, Gunpowder -20% cheaper
+501	C-Bonus, Warship cost age3
+502	C-Bonus, Warship cost age4
+503	Boyar (make avail)
+504	Elite Boyar
+505	C-Bonus, Camel Rider attack speed
+506	Grand Trunk Road
+507	Shatagni
+508	Kamayuk (make avail)
+509	Elite Kamayuk
+510	C-Bonus, Monks 20% faster
+511	C-Bonus, Siege Units Cheaper
+512	Orthodoxy
+513	Druzhina
+514	Corvinian Army
+515	Recurve Bow
+516	Andean Sling
+517	Fabric Shields
+518	Caravanserai (make avail)
+519	C-Bonus, Building Stone cost
+520	C-Bonus, Gunpowder armor
+521	Imperial Camel Rider
+522	Condottiero (make avail)
+523	Palisade Wall (make avail)
+524	C-Bonus, 15% faster foragers
+525	Revetments
+526	Savar
+527	[FTT] Disable Paladin
+528	Slinger (make avail)
+529	Britons
+530	Franks
+531	Goths
+532	Teutons
+533	Japanese
+534	Chinese
+535	Byzantines
+536	Persians
+537	Saracens
+538	Turks
+539	Vikings
+540	Mongols
+541	Celts
+542	Spanish
+543	Aztecs
+544	Maya
+545	Huns
+546	Koreans
+547	Italians
+548	Hindustanis
+549	Inca
+550	Magyars
+551	Slavs
+552	Caravanserai (make avail)
+553	C-Bonus, Villager cost Age4
+554	C-Bonus, Start w/ 4 villagers
+555	Enable Sheep
+556	Enable Llamas
+557	Enable Cows
+558	Enable Turkeys
+559	C-Bonus, All units -20% gold
+560	C-Bonus, Ships +10% HP
+561	C-Bonus, University +80% faste
+562	Organ Gun (make avail)
+563	Elite Organ Gun
+564	Camel Archer (make avail)
+565	Elite Camel Archer
+566	Gbeto (make avail)
+567	Elite Gbeto
+568	Shotel Warrior (make avail)
+569	Elite Shotel Warrior
+570	Feitoria (make avail)
+571	Citadels + Chemistry
+572	Carrack
+573	Arquebus
+574	Royal Heirs
+575	Torsion Engines
+576	Tigui
+577	Farimba
+578	Kasbah
+579	Maghrebi Camels
+580	Portuguese
+581	Ethiopians
+582	Malians
+583	Berbers
+584	C-Bonus, Villagers 5% faster
+585	C-Bonus, Ships +10% faster
+586	C-Bonus, Stable units -15% che
+587	C-Bonus, +100f, +100g in age2
+588	C-Bonus, +100f, +100g in age3
+589	C-Bonus, +100f, +100g in age4
+590	C-Bonus, Free Pike
+591	C-Bonus, inf +1 armor feudal
+592	C-Bonus, inf +1 armor castle
+593	C-Bonus, inf +1 armor imp
+594	C-Bonus, Gold productivity
+595	C-Bonus, buildings cost -15% w
+596	Caravel (make avail)
+597	Elite Caravel
+598	Genitour (make avail)
+599	Elite Genitour
+600	C-Bonus, Villagers 10% faster
+601	Genitour (make avail)
+602	Arson
+603	Siege Tower (make avail)
+604	Fire Galley (make avail)
+605	Demo Galley (make avail)
+606	Elite Genitour (post-imperial)
+607	C-Bonus, Archers fire +15% fas
+608	Arrowslits
+609	Chemistry + Torsion
+610	Arrowslits (Guard tower)
+611	Arrowslits (Keep)
+612	New Research
+613	C-Bonus, Stable units -20% che
+614	Ballista Elephant (make avail)
+615	Elite Ballista Elephant
+616	Karambit Warrior (make avail)
+617	Elite Karambit Warrior
+618	Arambai (make avail)
+619	Elite Arambai
+620	Rattan Archer (make avail)
+621	Elite Rattan Archer
+622	Tusk Swords
+623	Double Crossbow
+624	Thalassocracy
+625	Forced Levy
+626	Howdah
+627	Manipur Cavalry
+628	Chatras
+629	Paper Money
+630	Battle Elephant (make avail)
+631	Elite Battle Elephant
+632	C-Bonus, Archers +20% HP
+633	C-Bonus, inf +1 attack dark
+634	C-Bonus, Age up faster
+635	C-Bonus, Fish Trap 33% cheaper
+636	Post-Imperial Age start
+637	C-Bonus, 3x food fish traps
+638	Khmer requirement
+639	Town Center Spawn
+640	C-Bonus, Battle Elephant armor
+641	Imperial Nomads
+642	C-Bonus, +2% arc HP feudal
+643	C-Bonus, +2% arc HP castle
+644	C-Bonus, +2% arc HP imp
+645	C-Bonus, free lumberjack upgra
+646	C-Bonus, inf +1 attack feudal
+647	C-Bonus, inf +1 attack castle
+648	C-Bonus, inf +1 attack imp
+649	C-Bonus, monastery techs -50% cost
+650	Khmer
+651	Malay
+652	Burmese
+653	Vietnamese
+654	C-Bonus, Instant Farmers
+655	Imperial Skirmisher
+656	Imperial Skirmisher (disable)
+657	C-Bonus, Houses garrison
+658	Set maximum population (no Houses)
+659	Shadow Node+ for Age Two
+660	Shadow Node+ for Age Three
+661	Shadow Node+ for Age Four
+662	C-Bonus, Battle Ele 25% cheaper
+663	C-Bonus, Battle Ele 35% cheaper
+664	C-Bonus, Cheap Ranges and Stables
+665	Vietnamese Vision
+666	Shadow Node Mill + Khmer
+667	Shadow Node Barracks/Donjon + Khmer
+668	Shadow Node Blacksmith + Khmer
+669	Thalassocracy + Fletching
+670	Thalassocracy + Bodkin
+671	Thalassocracy + Bracer
+672	C-Bonus, Battle Ele 10% faster
+673	Bulgarians
+674	Tatars
+675	Cumans
+676	Lithuanians
+677	Konnik (make avail)
+678	Elite Konnik
+679	Keshik (make avail)
+680	Elite Keshik
+681	Kipchak (make avail)
+682	Elite Kipchak
+683	Leitis (make avail)
+684	Elite Leitis
+685	Stirrups
+686	Bagains
+687	Silk Armor
+688	Timurid Siegecraft
+689	Steppe Husbandry
+690	Cuman Mercenaries
+691	Hill Forts
+692	Tower Shields
+693	C-Bonus, Free Militia upgrades
+694	C-Bonus, TC Cost 1/2 Stone
+695	C-Bonus, Enable Krepost
+696	C-Bonus, Elevation Bonus
+697	C-Bonus, +100 food per TC
+698	C-Bonus, Free Parthian Tactics
+699	C-Bonus, Relic +1 cav attack 1
+700	C-Bonus, Relic +1 cav attack 2
+701	C-Bonus, Relic +1 cav attack 3
+702	C-Bonus, Relic +1 cav attack 4
+703	Flaming Camel (make avail)
+704	C-Bonus, Sheep +50% food
+705	C-Bonus, Age2 Siege Wksp
+706	Upgrade Rams in Castle
+707	Cuman Merc Part2
+708	[FTT] Move Flaming/Siege Camels
+709	C-Bonus, Feudal TC
+710	C-Bonus, Skirms Pikes 10% faster
+711	C-Bonus, Cavalry +5% speed Age2
+712	Upgrade Rams
+713	Rename Units
+714	Steppe Lancer (make avail)
+715	Elite Steppe Lancer
+716	Supplies
+717	[FTT] Disable Paphos Regionals
+718	[FTT] Move Tarkans
+719	[FTT] Move Huskarls
+720	[FTT] Move Slingers
+721	Slavic team bonus
+722	Shadow TC -- Age One
+723	Change TC constr time1
+724	Change TC constr time2
+725	C-Bonus, Archers vs buildings Age3
+726	C-Bonus, Archers vs buildings Age4
+727	C-Bonus, Cavalry +5% speed Age3
+728	C-Bonus, Cavalry +5% speed Age4
+729	Monument Resources (KotH only)
+730	T-Bonus, Start w/ Llama
+731	C-Bonus, Infantry Cost -20%
+732	C-Bonus, Infantry Cost -25%
+733	C-Bonus, Infantry Cost -30%
+734	Thalassocracy + Chemistry
+735	Thalassocracy + Murder Holes
+736	Thalassocracy + Heated Shot
+737	Resources last 15% longer
+738	Resources last 30% longer
+739	Resources last 40% longer
+740	Resources last 50% longer
+741	Resources last 75% longer
+742	Resources last 100% longer
+743	Resources last 125% longer
+744	Resources last 150% longer
+745	Resources last 175% longer
+746	Resources last 200% longer
+747	Resources last 300% longer
+748	Burgundians
+749	Sicilians
+750	Coustillier (make avail)
+751	Elite Coustillier
+752	Serjeant (make avail)
+753	Elite Serjeant
+754	Burgundian Vineyards
+755	Flemish Revolution
+756	First Crusade
+757	Hauberk
+758	Feudal eco tech requirement
+759	Castle eco tech requirement
+760	Imperial eco tech requirement
+761	Heavy Plow requirement
+762	Bow Saw requirement
+763	Hand Cart requirement
+764	Gold Shaft Mining requirement
+765	Stone Shaft Mining requirement
+766	Crop Rotation requirement
+767	Two-Man Saw requirement
+768	Cavalier requirement
+769	C-Bonus, Gunpowder units +25% attack
+770	C-Bonus, Fast Castle and TC
+771	C-Bonus, Bonus damage resistance
+772	C-Bonus, Farms extra food
+773	Flemish Militia (make avail)
+774	Flemish Militia Age3
+775	C-Bonus, Enable Donjon
+776	Poles
+777	Bohemians
+778	Obuch (make avail)
+779	Elite Obuch
+780	Hussite Wagon (make avail)
+781	Elite Hussite Wagon
+782	Szlachta Privileges
+783	Lechitic Legacy
+784	Wagenburg Tactics
+785	Hussite Reforms
+786	Winged Hussar
+787	Houfnice
+788	Winged Hussar (Lithuanians)
+789	Winged Hussar (Poles)
+790	Winged Hussar (L. post-imperial)
+791	Winged Hussar (P. post-imperial)
+792	C-Bonus, Villager regeneration
+793	Folwark
+794	Folwark Age2 upgrade
+795	Folwark Age3 upgrade
+796	Folwark Age4 upgrade
+797	Flemish Militia Age4
+798	New Research
+799	New Research
+800	C-Bonus, Earlier Chemistry
+801	C-Bonus, Earlier Hand Cannon
+802	C-Bonus, Bonus damage increase
+803	C-Bonus, Villager Sanctity
+804	C-Bonus, Villager Fervor
+805	C-Bonus, Stone Miners generate gold
+806	Stone Mining gold generation increase
+807	Stone Shaft Mining gold generation increase
+808	C-Bonus, Cheap buildings
+809	C-Bonus, Villager regeneration age2
+810	C-Bonus, Villager regeneration age3
+811	C-Bonus, Villager regeneration age4
+812	New Research
+813	New Research
+814	New Research
+815	New Research
+816	New Research
+817	New Research
+818	New Research
+819	New Research
+820	New Research
+821	New Research
+822	Dravidians
+823	Bengalis
+824	Gurjaras
+825	Urumi Swordsman (make avail)
+826	Elite Urumi Swordsman
+827	Ratha (make avail)
+828	Elite Ratha
+829	Chakram Thrower (make avail)
+830	Elite Chakram Thrower
+831	Medical Corps
+832	Wootz Steel
+833	Paiks
+834	Mahayana
+835	Kshatriyas
+836	Frontier Guards
+837	Armored Elephant (make avail)
+838	Siege Elephant
+839	Ghulam (make avail)
+840	Elite Ghulam
+841	Thirisadai (make avail)
+842	Shrivamsha Rider (make avail)
+843	Elite Shrivamsha Rider
+844	C-Bonus, Fish carry
+845	C-Bonus, Skirm and EA faster attack
+846	C-Bonus, Elephant resistance
+847	C-Bonus, Villagers in age2
+848	C-Bonus, Villagers in age3
+849	C-Bonus, Villagers in age4
+850	C-Bonus, Ships regenerate
+851	C-Bonus, +200w in age2
+852	C-Bonus, +200w in age3
+853	C-Bonus, +200w in age4
+854	C-Bonus, +20% Cav bonus damage
+855	C-Bonus, Docks garrison
+856	C-Bonus, Herdables garrison
+857	C-Bonus, Start w/ 2 bushes
+858	Camel Scout (make avail)
+859	C-Bonus, +30% Cav bonus damage
+860	Upgrade Camel Scouts to Riders
+861	Kshatriyas + Supplies
+862	[FTT] Move Tarkans 2
+863	[FTT] Move Elephant Archers
+864	[FTT] Move Armored Elephants
+865	[FTT] Move Shrivamsha Riders
+866	[FTT] Move Shrivamsha Riders 2
+867	Paper Money + Double-Bit Axe
+868	Paper Money + Bow Saw
+869	Paper Money + Two-Man Saw
+870	C-Bonus, Monk armor
+871	C-Bonus, +100f, +100g GS
+872	C-Bonus, +200w GS
+873	C-Bonus, +2vill GS
+874	C-Bonus, +40% Cav bonus damage
+875	Gambesons
+876	C-Bonus, Siege wood discount
+877	C-Bonus, Cavalry vs Skirm
+878	RESERVED
+879	RESERVED
+880	Romans
+881	Centurion (make avail)
+882	Elite Centurion
+883	Ballistas
+884	Comitatenses
+885	Legionary
+886	Dromon (make avail)
+887	C-Bonus, Villagers work faster
+888	C-Bonus, Navy armor
+889	C-Bonus, Double Scale Mail
+890	C-Bonus, Double Chain Mail
+891	C-Bonus, Double Plate Mail
+892	C-Bonus, Cheaper scorpions
+893	RESERVED
+894	[FTT] Move Dromon
+895	[FTT] Disable militia upgrades
+896	RESERVED
+897	RESERVED
+898	C-Bonus, Infantry +10% speed
+899	C-Bonus, Infantry +15% speed
+900	C-Bonus, Infantry +20% speed
+901	C-Bonus, Archers +1/+1 armor
+902	Pirotechnia
+903	Hulk (make avail)
+904	Carrack
+905	Demolition Ship
+906	Fishing Lines
+907	Carvel Hull
+908	Clinker Construction
+909	Siphons
+910	Incendiaries
+911	Galleon
+912	Gillnets requirement
+913	Catapult Galleon (make avail)
+914	RESERVED
+915	Armenians
+916	Georgians
+917	Composite Bowman (make avail)
+918	Elite Composite Bowman
+919	Monaspa (make avail)
+920	Elite Monaspa
+921	Fereters
+922	Cilician Fleet
+923	Svan Towers
+924	Aznauri Cavalry
+925	C-Bonus, Start w/ mule cart
+926	C-Bonus, Elevation Bonus Defense
+927	RESERVED
+928	RESERVED
+929	Fortified Church
+930	Fortified Church (Georgians)
+931	Fortified Church + Svan Towers
+932	Mule Cart (make avail)
+933	Shadow Mule Cart 1
+934	C-Bonus, Fortified Church area effect
+935	RESERVED
+936	Svan Towers + Chemistry
+937	C-Bonus, Cavalry regeneration age2
+938	C-Bonus, Cavalry regeneration age3
+939	C-Bonus, Cavalry regeneration age4
+940	Mule Cart (make avail)
+941	Fortified Church (Armenians)
+942	Fortified Church Age4 upgrade
+943	Fortified Church + Fletching
+944	Fortified Church + Bodkin
+945	Fortified Church + Bracer
+946	Fortified Church + Chemistry
+947	Fortified Church + Murder Holes
+948	Warrior Priest (make avail)
+949	C-Bonus, Free Relic
+950	C-Bonus, Early Barracks techs
+951	Castle Barracks tech requirement
+952	Long Swordsman requirement
+953	Two-Handed Swordsman requirement
+954	Champion requirement
+955	Pikeman requirement
+956	Halberdier requirement
+957	C-Bonus, Free Relic2
+958	C-Bonus, Cheaper Mule Cart
+959	C-Bonus, Navy +1 projectile
+960	C-Bonus, +% Double-Bit Axe
+961	C-Bonus, +% Bow Saw
+962	C-Bonus, +% Two-Man Saw
+963	C-Bonus, +% Gold Mining
+964	C-Bonus, +% Gold Shaft Mining
+965	C-Bonus, +% Stone Mining
+966	C-Bonus, +% Stone Shaft Mining
+967	Elite Qizilbash Warrior
+968	Technology Placeholder 01
+969	Technology Placeholder 02
+970	Technology Placeholder 03
+971	Technology Placeholder 04
+972	Technology Placeholder 05
+973	Technology Placeholder 06
+974	Technology Placeholder 07
+975	Technology Placeholder 08
+976	Technology Placeholder 09
+977	Technology Placeholder 10
+978	SIege Engineers requirement
+979	Rocket Cart (make avail)
+980	Heavy Rocket Cart
+981	Fire Lancer (make avail)
+982	Elite Fire Lancer
+983	C-Bonus, Fire Lancer/Ship speed Castle
+984	C-Bonus, Fire Lancer/Ship speed Imp
+986	Jurchens
+988	Khitans
+990	Iron Pagoda (make avail)
+991	Elite Iron Pagoda
+992	Grenadier (make avail)
+993	C-Bonus, Animals don't decay
+994	C-Bonus, cav & Fire Lancer +25% attack
+995	C-Bonus, SIege and Defensive techs
+996	Fortified Bastions
+997	Thunderclap Bombs
+998	C-Bonus, Double Forging
+999	C-Bonus, Double Iron Casting
+1000	C-Bonus, Double Blast Furnace
+1001	Liao Dao (make avail)
+1002	Elite Liao Dao
+1003	RESERVED
+1004	C-Bonus, Early + Cheaper HCA
+1005	Mounted Trebuchet (make avail)
+1006	Lamellar Armor
+1007	Ordo Cavalry
+1008	C-Bonus, Pastures
+1009	C-Bonus, No friendly damage
+1010	Dragon Ship
+1011	C-Bonus, Skirms Spear Scout train 25% faster
+1012	Transhumance
+1013	Pastoralism
+1014	Domestication
+1015	Rocketry + Chemistry
+1016	RESERVED
+1017	RESERVED
+1018	RESERVED
+1019	RESERVED
+1020	RESERVED
+1021	RESERVED
+1022	RESERVED
+1023	RESERVED
+1024	Achaemenids
+1025	Traction Trebuchet (make avail)
+1026	Spartans
+1027	Athenians
+1028	Shu
+1029	Wei
+1030	Wu
+1031	Wu Team Bonus
+1032	Hei-Kuang Cavalry (make avail)
+1033	Heavy Hei Guang Cavalry
+1034	Lou Chuan (make avail)
+1035	Tiger Cavalry (make avail)
+1036	Elite Tiger Cavalry
+1037	Xianbei Raider (make avail)
+1038	Cao Cao (make avail)
+1039	C-Bonus, Fre vill + Bit Axe
+1040	C-Bonus, Fre vill + Bow Saw
+1041	C-Bonus, Fre vill + Two-Man Saw
+1042	C-Bonus, Fre vill + Horse collar
+1043	C-Bonus, Fre vill + Heavy Plow
+1044	C-Bonus, Fre vill + Crop Rotation
+1045	C-Bonus, Fre vill + Gold Mining
+1046	C-Bonus, Fre vill + Gold Shaft
+1047	C-Bonus, Fre vill + Stone Mining
+1048	C-Bonus, Fre vill + Stone Shaft
+1049	C-Bonus, Fre vill + Wheelbarrow
+1050	C-Bonus, Fre vill + Hand Cart
+1051	C-Bonus, Fre vill + Gillnets
+1052	C-Bonus, Fre vill + Caravan
+1053	C-Bonus, Fre vill + Guilds
+1054	C-Bonus, Fre vill + Gillnets
+1055	RESERVED
+1056	C-Bonus, Heavy Cav +15% HP + BL
+1057	C-Bonus, Heavy Cav +30% HP + BL
+1058	C-Bonus, Heavy Cav +15% HP
+1059	C-Bonus, Heavy Cav +30% HP
+1060	C-Bonus Cheaper Traction Treb
+1061	Tuntian
+1062	Ming Guang Armor
+1063	White Feather Guard (make avail)
+1064	Elite White Feather Guard
+1065	War Chariot (make avail)
+1066	Liu Bei (make avail)
+1067	C-Bonus, cheaper archer upg
+1068	C-Bonus, Siege +10% movement
+1069	Bolt Magazine
+1070	Coiled Serpent Array
+1071	C-Bonus, Lumberjacks food
+1072	C-Bonus, Siege +15% movement
+1073	Fire Archer (make avail)
+1074	Elite Fire Archer
+1075	Jian Swordsman (make avail)
+1076	C-Bonus, Jian & Hei Kuang attack
+1079	C-Bonus, free Careening, Dry Dock
+1080	Red Cliffs Tactics
+1081	Sitting Tiger
+1082	Sitting Tiger + Chemistry
+1083	Sun Jian (make avail)
+1084	C-Bonus, Military Buildings +65f
+1085	C-Bonus, inf regen Feudal
+1086	C-Bonus, inf regen Castle
+1087	C-Bonus, inf regen Imp
+1088	Hero Shadow Tech
+1089	Wu TB local
+1090	RESERVED
+1091	RESERVED
+1092	RESERVED
+1093	RESERVED
+1094	RESERVED
+1095	RESERVED
+1096	RESERVED
+1097	RESERVED
+1098	RESERVED
+1099	RESERVED
+1100	RESERVED
+1103	Achaemenids Static Bonuses
+1110	Sparabaras, Achaemenid Unique Tech
+1111	Reed Arrows, Achaemenid Unique Tech
+1112	Scythed Chariots, Achaemenid Unique Tech
+1113	Sagaris, Achaemenid Unique Tech
+1114	Enable Immortal, Achaemenid Unique Unit
+1115	Elite Immortal
+1116	Athenians Static Bonuses
+1120	Dekate, Athenian Unique Tech
+1121	Taxiarchs, Athenian Unique Tech
+1122	Eisphora, Athenian Unique Tech
+1123	Delian League, Athenian Unique Tech
+1124	Enable Strategos, Athenian Unique Unit
+1125	Elite Strategos
+1126	Spartans Static Bonuses
+1127	Spawn first Polemarch, Spartan Civ bonus
+1128	Spawn second Polemarch, Spartan Civ Bonus
+1129	Polemarchs become stronger in Imperial Age, Spartan Civ Bonus
+1130	Helot Levies, Spartan Unique Tech
+1131	Agoge, Spartan Unique Tech
+1132	Xyphos, Spartan Unique Tech
+1133	Peloponnesian League, Spartan Unique Tech
+1134	Enable Hippeus, Spartan Unique Unit
+1135	Elite Hippeus
+1136	Enable Hoplite, Greek Regional Unit
+1137	Elite Hoplite
+1138	Paphos Shadow Tech
+1140	Enable Shipyard
+1141	Shipyard built
+1142	Paphos Naval
+1143	Enable Lembos
+1144	War Lembos
+1145	Heavy Lembos
+1146	Elite Lembos
+1147	Enable Monoreme
+1148	Bireme
+1149	Trireme
+1150	Enable Galley - Antiquity
+1151	War Galley - Antiquity
+1152	Elite Galley
+1153	Enable Incendiary Raft
+1154	Incendiary Ship
+1155	Heavy Incendiary Ship
+1158	Enable Catapult Ship
+1159	Onager Ship
+1160	Enable Leviathan
+1161	Scoop Nets
+1162	Drums
+1163	Shadow Transport Ship -- Age Three
+1164	Shadow Transport Ship -- Age Four
+1165	Hypozomata
+1166	Enable Merchant Ship
+1167	Shipwright
+1169	Enable War Chariot
+1170	Enable War Chariot Full Techs
+1171	Elite War Chariot
+1173	Two-Handed Swordsman
+1174	Champion
+1175	Paphos Port Age 2
+1176	Paphos Port Age 3
+1177	Paphos Port Age 4
+1180	Blank Technology 0
+1181	Blank Technology 1
+1182	Blank Technology 2
+1183	Blank Technology 3
+1184	Blank Technology 4
+1185	Blank Technology 5
+1186	Blank Technology 6
+1187	Blank Technology 7
+1188	Blank Technology 8
+1189	Blank Technology 9
+1195	Economic Satrapy Upgrade
+1196	Military Satrapy Upgrade
+1197	Defensive Satrapy Upgrade
+1198	Spawn Lembos from Port
+1199	C-Bonus, Lumberjack food + Double-Bit Axe
+1200	C-Bonus, Lumberjack food + Bow Saw
+1201	C-Bonus, Lumberjack food + Two-Man Saw
+1202	Oligarchy
+1203	Democracy
+1204	Tyranny
+1205	Reset Oligarchy
+1206	Reset Democracy
+1207	Reset Tyranny
+1208	Dupl. Dark Age
+1209	Dupl. Feudal Age
+1210	First change of Government
+1211	Second change of Government
+1212	Third change of Government
+1213	Fourth change of Government
+1214	Initial Oligarchy researched
+1215	Trade 25% wood
+1216	Trade 50% wood
+1217	Trade 75% wood
+1218	Civ specific Castle Age prereq
+1220	Shadow Port -- Age One
+1221	Dark Age Naval building
+1222	Port built
+1223	Ephorate
+1224	Morai
+1225	Skeuophoroi
+1226	Hippagretai
+1230	TC built for Polemarch
+1240	Blank Technology 0
+1241	Blank Technology 1
+1242	Blank Technology 2
+1243	Blank Technology 3
+1244	Blank Technology 4
+1245	Blank Technology 5
+1246	Blank Technology 6
+1247	Blank Technology 7
+1248	Blank Technology 8
+1249	Blank Technology 9
+1258	Achaemenids full tech tree
+1259	Athenians full tech tree
+1260	Spartans full tech tree
+1261	Paphos full tech tree prereq
+1262	Antiquity Mode Enabled
+1263	25% wood, 75% gold
+1264	50% wood, 50% gold
+1265	75% wood, 25% gold
+1266	Free Elite Hoplite
+1267	Elite Hoplite requirement
+1268	Macedonians Static Bonuses
+1269	Macedonian Team Bonus
+1270	Fortified Outpost
+1271	Scale Mail for Cavalry, Macedonian Civ Bonus
+1272	Chain Mail for Cavalry, Macedonian Civ Bonus
+1273	Plate Mail for Cavalry, Macedonian Civ Bonus
+1275	Barracks Balanced Doctrine
+1276	Barracks Regulars Doctrine
+1277	Barracks Mercenaries Doctrine
+1278	Archery Range Balanced Doctrine
+1279	Archery Range Regulars Doctrine
+1280	Archery Range Mercenaries Doctrine
+1281	Stable Balanced Doctrine
+1282	Stable Regulars Doctrine
+1283	Stable Mercenaries Doctrine
+1284	Veteran Chiliarchs, Macedonian Unique Tech
+1285	Ends of the World, Macedonian Unique Tech
+1286	Pezhetairoi, Macedonian Unique Tech
+1287	Sarissophoroi, Macedonian Unique Tech
+1288	Enable Companion, Macedonian Unique Unit
+1289	Elite Companion
+1290	Enable Phalangite, Macedonian Unique Unit
+1291	 Elite Phalangite
+1292	Thracians Static Bonuses
+1293	Skirmishers regen 5 hp in Civic Age, Thracian Civ Bonus
+1294	Skirmishers regen 10 hp in Classical Age, Thracian Civ Bonus
+1295	Early Battle Drills requirement, Thracian Civ Bonus
+1296	Odomantian Raiders, Thracian Unique Tech
+1297	Dii Plunderers, Thracian Unique Tech
+1298	Bessian Metalworking, Thracian Unique Tech
+1299	Peltasts, Thracian Unique Tech
+1300	Enable Rhomphaia Warrior, Thracian Unique Unit
+1301	Elite Rhomphaia Warrior
+1302	Puru Static Bonuses
+1303	Stable units heal when no nearby enemies, Puru Civ Bonus
+1304	Lemboi cost -10% and +1 attack in Civic Age, Puru Civ Bonus
+1305	Lemboi cost -10% and +1 attack in Classical Age, Puru Civ Bonus
+1306	Lemboi cost -10% and +1 attack in Imperial Age, Puru Civ Bonus
+1307	Vadhavadha, Puru Unique Tech
+1308	Leaf-Headed Shafts, Puru Unique Tech
+1309	Vedic Teachings, Puru Unique Tech
+1310	Skandhavaras, Puru Unique Tech
+1311	Masonry Researched for Vedic Teachings
+1312	Architecture Researched for Vedic Teachings
+1313	Fortified Wall Researched for Vedic Teachings
+1314	Chemistry Researched for Vedic Teachings
+1315	Ballistics Researched for Vedic Teachings
+1316	Siege Engineers Researched for Vedic Teachings
+1317	Guard Tower Researched for Vedic Teachings
+1318	Keep Researched for Vedic Teachings
+1319	Heated Shot Researched for Vedic Teachings
+1320	Arrowslits Researched for Vedic Teachings
+1321	Murder Holes Researched for Vedic Teachings
+1322	Treadmill Crane Researched for Vedic Teachings
+1323	Defensive Emplacement
+1324	Offensive Emplacement
+1325	Enable Pattiyodha Longbowman, Puru Unique Unit
+1326	Elite Pattiyodha Longbowman
+1327	Enable Sannahya, Puru Unique Unit
+1328	Elite Sannahya
+1329	Stone Mining food generation increase, Puru Civ Bonus
+1330	Stone Shaft Mining food generation increase, Puru Civ Bonus
+1331	Scale Alexander's Soldiers in Imperial Age
+1332	Kotthybos/Telamon choice
+1333	Kopis/Sarissa choice
+1334	Elite Scythian Horse Archer
+1335	Enable Scythian Horse Archer
+1336	Functional Enable Scythian Horse Archer
+1340	Blank Technology 20
+1341	Blank Technology 21
+1342	Blank Technology 22
+1343	Blank Technology 23
+1344	Blank Technology 24
+1345	Blank Technology 25
+1346	Blank Technology 26
+1347	Blank Technology 27
+1348	Blank Technology 28
+1349	Blank Technology 29
+1350	Champi Scout (Make avail)
+1351	Champi Warrior
+1352	Elite Champi Warrior
+1353	Settlement (make avail)
+1354	Settlement Age2 upgrade
+1355	Settlement Age3 upgrade
+1356	Settlement Age4 upgrade
+1357	Shadow Settlement -- Age One
+1358	Shadow Node Mule Cart/Settlement
+1359	0% wood, 100% gold
+1360	Muisca
+1361	Mapuche
+1362	Tupi
+1363	Guecha Warrior (make avail)
+1364	Elite Guecha Warrior
+1365	Herbalism
+1366	Huaracas
+1367	C-Bonus, Age up -50% gold
+1368	C-Bonus, Cheaper + Healing Settlement
+1369	C-Bonus, Arch + Champi +1 armor Age2
+1370	C-Bonus, Arch + Champi +1 armor Age3
+1371	C-Bonus, Arch + Champi +1 armor Age4
+1372	C-Bonus, Monks Faster Faith
+1373	100% wood, 0% gold
+1374	C-Bonus, Free Caravan and Guilds
+1375	Kona (make avail)
+1376	Elite Kona
+1377	Bolas Rider (make avail)
+1378	Elite Bolas Rider
+1379	Malon
+1380	Butalmapu
+1381	C-Bonus, Forager productivity
+1382	C-Bonus, Skirms Spear Settlements
+1383	C-Bonus, Skirm Spear +5 HP Feudal
+1384	C-Bonus, Skirm Spear +5 HP Castle
+1385	C-Bonus, Skirm Spear +5 HP Imperial
+1386	C-Bonus, Reveal Castle
+1387	Elite War Dog
+1388	Blackwood Archer (make avail)
+1389	Elite Blackwood Archer
+1390	Ibirapema Warrior (make avail)
+1391	Elite Ibirapema Warrior
+1392	Caciques
+1393	Curare
+1394	C-Bonus, +25 each res
+1395	C-Bonus, Settlement garrison
+1396	C-Bonus, Unit Refund
+1397	C-Bonus, Barracks + Range tech discount
+1398	C-Bonus, Ships +15% HP
+1399	C-Bonus, Ships +20% HP
+1400	Temple Guard (make avail)
+1401	Elite Temple Guard
+1402	Champi Runner
+1403	Tupi team bonus
+1404	Circumnavigation
+1405	C-Bonus, Skirms Spear Settlements Feudal
+1406	C-Bonus, Skirms Spear Settlements Castle
+1407	C-Bonus, Skirms Spear Settlements Imperia;
+1408	Post-TC +25 each res
+1500	Blank Technology 30
+1501	Blank Technology 31
+1502	Blank Technology 32
+1503	Blank Technology 33
+1504	Blank Technology 34
+1505	Blank Technology 35
+1506	Blank Technology 36
+1507	Blank Technology 37
+1508	Blank Technology 38
+1509	Blank Technology 39
