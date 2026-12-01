@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/cade-wire", "crates/cade-probe", "crates/cade-rec"]
+members = ["crates/cade-wire", "crates/cade-probe", "crates/cade-rec", "crates/cade-assets"]
 
 [workspace.package]
 version = "0.1.0"

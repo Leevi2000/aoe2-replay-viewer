@@ -1,0 +1,13 @@
+[package]
+name = "cade-assets"
+description = "Decoders for Age of Empires II: DE art assets (SLD sprites, ...)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-assets"
+path = "src/main.rs"
