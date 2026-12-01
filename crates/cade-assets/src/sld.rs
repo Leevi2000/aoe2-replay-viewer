@@ -276,6 +276,15 @@ impl Sld {
             .ok_or(DecodeError::NoMainLayer(frame_idx))?;
 
         let mut canvas = Image::transparent(u32::from(frame.width), u32::from(frame.height));
+
+        // Shadow sits behind the sprite: composite it first (if present) so the
+        // main graphics draw over it.
+        if let Some(sh) = frame.layers.iter().find(|l| l.kind == LayerKind::Shadow) {
+            if let Some(shadow) = decode_shadow_layer(data, sh.data_range.start) {
+                composite_shadow(&mut canvas, &shadow);
+            }
+        }
+
         let layer = decode_color_layer(data, main.data_range.start)
             .ok_or(DecodeError::Truncated { frame: frame_idx, detail: "main" })?;
         blit(&mut canvas, &layer);
@@ -432,6 +441,71 @@ fn decode_mask_layer(data: &[u8], off: usize, main: &LayerGeom) -> Option<Scalar
         }
     }
     Some(layer)
+}
+
+/// Decode a BC4 shadow layer. Unlike the masks, shadow carries a full 10-byte
+/// header with its own geometry (like the main/shadow layers).
+fn decode_shadow_layer(data: &[u8], off: usize) -> Option<ScalarLayer> {
+    let g = read_geom(data, off)?;
+    let n = (g.width as usize) * (g.height as usize);
+    let mut layer = ScalarLayer {
+        x1: g.x1,
+        y1: g.y1,
+        width: g.width,
+        height: g.height,
+        value: vec![0; n],
+        covered: vec![false; n],
+    };
+    if g.width == 0 || g.height == 0 {
+        return Some(layer);
+    }
+    let bw = g.width.div_ceil(4);
+    let bh = g.height.div_ceil(4);
+    let cmd_count = le_u16(data.get(g.commands_at..g.commands_at + 2)?, 0) as usize;
+    let cmds_start = g.commands_at + 2;
+    let blocks_start = cmds_start + cmd_count * 2;
+    let mut block_at = blocks_start;
+    let mut p: u32 = 0;
+    let total_blocks = bw * bh;
+    for c in 0..cmd_count {
+        let skip = *data.get(cmds_start + c * 2)? as u32;
+        let draw = *data.get(cmds_start + c * 2 + 1)? as u32;
+        p += skip;
+        for _ in 0..draw {
+            if p >= total_blocks {
+                break;
+            }
+            let block: &[u8; 8] = data.get(block_at..block_at + 8)?.try_into().ok()?;
+            block_at += 8;
+            let px = crate::dxt::decode_bc4(block);
+            place_block_scalar(&mut layer, &px, (p % bw) * 4, (p / bw) * 4);
+            p += 1;
+        }
+    }
+    Some(layer)
+}
+
+/// Composite a shadow onto the (so far transparent) canvas as semi-transparent
+/// black, using the BC4 value as the shadow's alpha.
+fn composite_shadow(canvas: &mut Image, shadow: &ScalarLayer) {
+    for y in 0..shadow.height {
+        for x in 0..shadow.width {
+            let so = (y * shadow.width + x) as usize;
+            if !shadow.covered[so] || shadow.value[so] == 0 {
+                continue;
+            }
+            let cx = u32::from(shadow.x1) + x;
+            let cy = u32::from(shadow.y1) + y;
+            if cx >= canvas.width || cy >= canvas.height {
+                continue;
+            }
+            let co = ((cy * canvas.width + cx) * 4) as usize;
+            // Only where nothing has been drawn yet; shadow is the backmost layer.
+            if canvas.rgba[co + 3] == 0 {
+                canvas.rgba[co..co + 4].copy_from_slice(&[0, 0, 0, shadow.value[so]]);
+            }
+        }
+    }
 }
 
 fn place_block_scalar(layer: &mut ScalarLayer, block: &crate::dxt::ScalarBlock, bx: u32, by: u32) {
