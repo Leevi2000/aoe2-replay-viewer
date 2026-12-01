@@ -1,0 +1,13 @@
+[package]
+name = "cade-wire"
+description = "Schema-less protobuf wire-format decoder, for reconstructing the AoE2:DE cade_api schema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-wire"
+path = "src/main.rs"

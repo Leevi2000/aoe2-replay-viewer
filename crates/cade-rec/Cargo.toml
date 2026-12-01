@@ -1,0 +1,16 @@
+[package]
+name = "cade-rec"
+description = "Parser for Age of Empires II: DE recorded games (.aoe2record)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2 = "1"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-rec"
+path = "src/main.rs"

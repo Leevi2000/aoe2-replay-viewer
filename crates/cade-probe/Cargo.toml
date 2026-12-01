@@ -1,0 +1,13 @@
+[package]
+name = "cade-probe"
+description = "Phase 0 probe: determine what the AoE2:DE cade_api server on :4341 actually speaks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-probe"
+path = "src/main.rs"

@@ -1,0 +1,12 @@
+/cade_api.rpc.CadeRemote/AccessFlag
+/cade_api.rpc.CadeRemote/ChangeScreen
+/cade_api.rpc.CadeRemote/ChangeWindowState
+/cade_api.rpc.CadeRemote/Frames
+/cade_api.rpc.CadeRemote/Info
+/cade_api.rpc.CadeRemote/LoadGame
+/cade_api.rpc.CadeRemote/Oracle
+/cade_api.rpc.CadeRemote/Pause
+/cade_api.rpc.CadeRemote/SetDesiredGame
+/cade_api.rpc.CadeRemote/SetFogOfWar
+/cade_api.rpc.CadeRemote/SetGameSpeed
+/cade_api.rpc.CadeRemote/SetPerspective
