@@ -83,10 +83,9 @@ replaced by `cade-rec` as the data backbone.
 
 ### Open next steps (need a decision or are larger)
 
-- **id → name mapping** (unit/building/tech → "Villager"/"House"/"Feudal Age").
-  Needs either a full genie `.dat` parse or vetted community reference data —
-  a wrong mapping produces *misleading* labels, so this wants a sourcing
-  decision rather than an unsupervised guess. Highest-value for readable stats.
+- **id → name mapping** — **DONE**: parsed `AoE2DE.dat` (via genieutils) +
+  strings file into bundled tables; timelines now read in names. See
+  `crates/cade-rec/data/README.md` and `tools/datdump/`.
 - **SLD pixel decode** (DXT1/DXT4 + 4×4 block command arrays) — the next chunk
   of the renderer; needs visual verification, so best done interactively.
 - **SLD animal/shadow frame variant** — the ~3% that fail structural parse.

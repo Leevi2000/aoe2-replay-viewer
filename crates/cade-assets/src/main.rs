@@ -22,6 +22,7 @@ fn main() -> ExitCode {
     };
     match mode.as_str() {
         "sld" if rest.len() == 1 => dump(&rest[0]),
+        "render" if rest.len() == 3 => render(&rest[0], &rest[1], &rest[2]),
         "verify" if rest.len() == 1 => verify(Path::new(&rest[0])),
         _ => {
             eprintln!("{USAGE}");
@@ -30,7 +31,57 @@ fn main() -> ExitCode {
     }
 }
 
-const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets verify <dir>";
+const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets render <file.sld> <frame> <out.png>\n  cade-assets verify <dir>";
+
+fn render(path: &str, frame_arg: &str, out: &str) -> ExitCode {
+    let Ok(frame_idx) = frame_arg.parse::<usize>() else {
+        eprintln!("frame index must be a number, got {frame_arg:?}");
+        return ExitCode::from(2);
+    };
+    let data = match std::fs::read(path) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("{path}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let sld = match Sld::parse(&data) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("{path}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let image = match sld.decode_frame(&data, frame_idx) {
+        Ok(img) => img,
+        Err(e) => {
+            eprintln!("{path}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    if let Err(e) = write_png(out, &image) {
+        eprintln!("writing {out}: {e}");
+        return ExitCode::FAILURE;
+    }
+    println!(
+        "wrote {out}: {}x{} frame {frame_idx}, {:.1}% opaque",
+        image.width,
+        image.height,
+        image.opaque_fraction() * 100.0
+    );
+    ExitCode::SUCCESS
+}
+
+fn write_png(path: &str, image: &cade_assets::sld::Image) -> std::io::Result<()> {
+    let file = std::fs::File::create(path)?;
+    let w = std::io::BufWriter::new(file);
+    let mut enc = png::Encoder::new(w, image.width, image.height);
+    enc.set_color(png::ColorType::Rgba);
+    enc.set_depth(png::BitDepth::Eight);
+    let mut writer = enc.write_header().map_err(std::io::Error::other)?;
+    writer.write_image_data(&image.rgba).map_err(std::io::Error::other)?;
+    Ok(())
+}
 
 fn dump(path: &str) -> ExitCode {
     let data = match std::fs::read(path) {

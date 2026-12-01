@@ -190,6 +190,198 @@ fn parse_frame(data: &[u8], pos: &mut usize, frame_idx: usize) -> Result<Frame, 
     Ok(Frame { width, height, hotspot_x, hotspot_y, frame_type, index, layers })
 }
 
+// ---------------------------------------------------------------------------
+// Pixel decode
+// ---------------------------------------------------------------------------
+
+/// Per-layer header following the content-length prefix (10 bytes).
+const LAYER_HEADER_LEN: usize = 10;
+
+/// A decoded image: `width`×`height` RGBA8, row-major.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Image {
+    pub width: u32,
+    pub height: u32,
+    pub rgba: Vec<u8>,
+}
+
+impl Image {
+    fn transparent(width: u32, height: u32) -> Self {
+        Self { width, height, rgba: vec![0; (width as usize) * (height as usize) * 4] }
+    }
+
+    /// Fraction of pixels with non-zero alpha — a cheap sanity figure.
+    pub fn opaque_fraction(&self) -> f64 {
+        if self.rgba.is_empty() {
+            return 0.0;
+        }
+        let opaque = self.rgba.as_chunks::<4>().0.iter().filter(|p| p[3] != 0).count();
+        opaque as f64 / (self.rgba.len() / 4) as f64
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DecodeError {
+    /// The requested frame index is out of range.
+    NoSuchFrame(usize),
+    /// The frame has no main graphics layer to decode.
+    NoMainLayer(usize),
+    /// A layer's bytes ran short of what its header/commands implied.
+    Truncated { frame: usize, detail: &'static str },
+}
+
+impl std::fmt::Display for DecodeError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NoSuchFrame(i) => write!(f, "no frame {i}"),
+            Self::NoMainLayer(i) => write!(f, "frame {i} has no main graphics layer"),
+            Self::Truncated { frame, detail } => {
+                write!(f, "frame {frame}: truncated layer ({detail})")
+            }
+        }
+    }
+}
+
+impl std::error::Error for DecodeError {}
+
+/// Geometry shared by every layer header.
+struct LayerGeom {
+    x1: u16,
+    y1: u16,
+    width: u32,
+    height: u32,
+    /// `flag1` bit 0: skipped blocks copy the previous frame instead of being
+    /// transparent. Not applied here (single-frame decode); see module notes.
+    reuse_previous: bool,
+    /// Offset of the command array within `data`.
+    commands_at: usize,
+}
+
+impl Sld {
+    /// Decode a frame's **main graphics** layer, composited onto a transparent
+    /// canvas at its offset within the frame. `data` must be the same bytes
+    /// passed to [`Sld::parse`].
+    ///
+    /// Shadow and player-colour layers are not yet composited; this is the base
+    /// colour image. Frames whose main layer uses the "reuse previous frame"
+    /// flag (animation in-between frames) decode their drawn blocks correctly
+    /// but leave reused regions transparent — decode frame 0 (a keyframe) for a
+    /// complete sprite.
+    pub fn decode_frame(&self, data: &[u8], frame_idx: usize) -> Result<Image, DecodeError> {
+        let frame = self.frames.get(frame_idx).ok_or(DecodeError::NoSuchFrame(frame_idx))?;
+        let main = frame
+            .layers
+            .iter()
+            .find(|l| l.kind == LayerKind::Main)
+            .ok_or(DecodeError::NoMainLayer(frame_idx))?;
+
+        let mut canvas = Image::transparent(u32::from(frame.width), u32::from(frame.height));
+        let layer = decode_color_layer(data, main.data_range.start)
+            .ok_or(DecodeError::Truncated { frame: frame_idx, detail: "main" })?;
+        blit(&mut canvas, &layer);
+        Ok(canvas)
+    }
+}
+
+/// A decoded layer positioned within the frame canvas.
+struct PlacedLayer {
+    x1: u16,
+    y1: u16,
+    image: Image,
+}
+
+/// Parse a layer header at `off` (the content-length prefix).
+fn read_geom(data: &[u8], off: usize) -> Option<LayerGeom> {
+    // off+0: content_length u32, then the 10-byte header.
+    let h = off + 4;
+    let x1 = le_u16(data.get(h..h + 2)?, 0);
+    let y1 = le_u16(data.get(h + 2..h + 4)?, 0);
+    let x2 = le_u16(data.get(h + 4..h + 6)?, 0);
+    let y2 = le_u16(data.get(h + 6..h + 8)?, 0);
+    let flag1 = *data.get(h + 8)?;
+    let width = u32::from(x2.saturating_sub(x1));
+    let height = u32::from(y2.saturating_sub(y1));
+    Some(LayerGeom {
+        x1,
+        y1,
+        width,
+        height,
+        reuse_previous: flag1 & 0x01 != 0,
+        commands_at: off + 4 + LAYER_HEADER_LEN,
+    })
+}
+
+/// Decode a BC1 colour layer (main / damage mask).
+fn decode_color_layer(data: &[u8], off: usize) -> Option<PlacedLayer> {
+    let g = read_geom(data, off)?;
+    let mut image = Image::transparent(g.width, g.height);
+    if g.width == 0 || g.height == 0 {
+        return Some(PlacedLayer { x1: g.x1, y1: g.y1, image });
+    }
+
+    let bw = g.width.div_ceil(4);
+    let bh = g.height.div_ceil(4);
+    let cmd_count = le_u16(data.get(g.commands_at..g.commands_at + 2)?, 0) as usize;
+    let cmds_start = g.commands_at + 2;
+    let blocks_start = cmds_start + cmd_count * 2;
+
+    let mut block_at = blocks_start;
+    let mut p: u32 = 0; // linear block index, row-major
+    let total_blocks = bw * bh;
+
+    for c in 0..cmd_count {
+        let skip = *data.get(cmds_start + c * 2)? as u32;
+        let draw = *data.get(cmds_start + c * 2 + 1)? as u32;
+        p += skip; // reuse_previous would copy here; left transparent (see notes)
+        let _ = g.reuse_previous;
+        for _ in 0..draw {
+            if p >= total_blocks {
+                break;
+            }
+            let block: &[u8; 8] = data.get(block_at..block_at + 8)?.try_into().ok()?;
+            block_at += 8;
+            let px = crate::dxt::decode_bc1(block);
+            place_block_rgba(&mut image, &px, (p % bw) * 4, (p / bw) * 4);
+            p += 1;
+        }
+    }
+    Some(PlacedLayer { x1: g.x1, y1: g.y1, image })
+}
+
+/// Write a decoded 4×4 RGBA block into `image` at pixel (`bx`,`by`), clipping to
+/// the image bounds (edge blocks may be partial).
+fn place_block_rgba(image: &mut Image, block: &crate::dxt::RgbaBlock, bx: u32, by: u32) {
+    for (i, px) in block.iter().enumerate() {
+        let x = bx + (i as u32 % 4);
+        let y = by + (i as u32 / 4);
+        if x >= image.width || y >= image.height {
+            continue;
+        }
+        let o = ((y * image.width + x) * 4) as usize;
+        image.rgba[o..o + 4].copy_from_slice(px);
+    }
+}
+
+/// Composite a placed layer onto the canvas (source-over is unnecessary here —
+/// the main layer is the base — so this is a straight copy of opaque pixels).
+fn blit(canvas: &mut Image, layer: &PlacedLayer) {
+    for y in 0..layer.image.height {
+        for x in 0..layer.image.width {
+            let cx = u32::from(layer.x1) + x;
+            let cy = u32::from(layer.y1) + y;
+            if cx >= canvas.width || cy >= canvas.height {
+                continue;
+            }
+            let so = ((y * layer.image.width + x) * 4) as usize;
+            if layer.image.rgba[so + 3] == 0 {
+                continue;
+            }
+            let co = ((cy * canvas.width + cx) * 4) as usize;
+            canvas.rgba[co..co + 4].copy_from_slice(&layer.image.rgba[so..so + 4]);
+        }
+    }
+}
+
 fn le_u16(d: &[u8], at: usize) -> u16 {
     u16::from_le_bytes([d[at], d[at + 1]])
 }
@@ -302,6 +494,66 @@ mod tests {
         let mut sld = build(4, &[(1, 1, 0, 0, 0x01, 0, &[(0x01, &[0; 4])])]);
         sld.extend_from_slice(&[0xff; 4]);
         assert!(matches!(Sld::parse(&sld), Err(Error::TrailingData { .. })));
+    }
+
+    #[test]
+    fn decodes_a_main_layer_into_canvas() {
+        // Build a 1-frame, 4×4 canvas with a single main layer containing one
+        // opaque BC1 block (color0 > color1 → fully opaque).
+        let bc1 = [0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]; // white, all index 0
+        let mut layer_payload = Vec::new();
+        // layer header: x1,y1,x2,y2,flag1,unknown
+        layer_payload.extend_from_slice(&0u16.to_le_bytes()); // x1
+        layer_payload.extend_from_slice(&0u16.to_le_bytes()); // y1
+        layer_payload.extend_from_slice(&4u16.to_le_bytes()); // x2
+        layer_payload.extend_from_slice(&4u16.to_le_bytes()); // y2
+        layer_payload.push(0); // flag1
+        layer_payload.push(0); // unknown
+        layer_payload.extend_from_slice(&1u16.to_le_bytes()); // command_array_length = 1
+        layer_payload.push(0); // skip 0
+        layer_payload.push(1); // draw 1
+        layer_payload.extend_from_slice(&bc1); // the block
+
+        let sld = build(4, &[(4, 4, 0, 0, 0x01, 0, &[(0x01, &layer_payload)])]);
+        let parsed = Sld::parse(&sld).expect("parses");
+        let img = parsed.decode_frame(&sld, 0).expect("decodes");
+        assert_eq!((img.width, img.height), (4, 4));
+        // Every pixel should be opaque white (index 0 = color0 = 0xFFFF).
+        assert!((img.opaque_fraction() - 1.0).abs() < 1e-9);
+        assert_eq!(&img.rgba[0..4], &[255, 255, 255, 255]);
+    }
+
+    #[test]
+    fn skip_leaves_transparent_blocks() {
+        // 8×4 canvas (2×1 blocks); skip 1, draw 1 → left block transparent,
+        // right block opaque.
+        let bc1 = [0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
+        let mut p = Vec::new();
+        p.extend_from_slice(&0u16.to_le_bytes());
+        p.extend_from_slice(&0u16.to_le_bytes());
+        p.extend_from_slice(&8u16.to_le_bytes()); // x2 = 8
+        p.extend_from_slice(&4u16.to_le_bytes()); // y2 = 4
+        p.push(0);
+        p.push(0);
+        p.extend_from_slice(&1u16.to_le_bytes()); // 1 command
+        p.push(1); // skip 1
+        p.push(1); // draw 1
+        p.extend_from_slice(&bc1);
+
+        let sld = build(4, &[(8, 4, 0, 0, 0x01, 0, &[(0x01, &p)])]);
+        let parsed = Sld::parse(&sld).expect("parses");
+        let img = parsed.decode_frame(&sld, 0).expect("decodes");
+        // Left 4×4 transparent, right 4×4 opaque → half opaque.
+        assert!((img.opaque_fraction() - 0.5).abs() < 1e-9);
+        assert_eq!(&img.rgba[0..4], &[0, 0, 0, 0]); // top-left transparent
+        assert_eq!(&img.rgba[16..20], &[255, 255, 255, 255]); // pixel (4,0) opaque
+    }
+
+    #[test]
+    fn frame_without_main_layer_errors() {
+        let sld = build(4, &[(4, 4, 0, 0, 0x02, 0, &[(0x02, &[0u8; 4])])]); // shadow only
+        let parsed = Sld::parse(&sld).expect("parses");
+        assert!(matches!(parsed.decode_frame(&sld, 0), Err(DecodeError::NoMainLayer(0))));
     }
 
     #[test]
