@@ -281,6 +281,34 @@ impl Sld {
         blit(&mut canvas, &layer);
         Ok(canvas)
     }
+
+    /// Like [`Sld::decode_frame`], but also applies the player-colour mask using
+    /// `palette` (one of the game's `playercolor_*.pal` ramps). Masked pixels
+    /// are recoloured to `palette[mask_value]`; everything else keeps the main
+    /// texture. Frames without a player-colour layer decode exactly as
+    /// [`Sld::decode_frame`].
+    pub fn decode_frame_with_player(
+        &self,
+        data: &[u8],
+        frame_idx: usize,
+        palette: &crate::palette::Palette,
+    ) -> Result<Image, DecodeError> {
+        let mut canvas = self.decode_frame(data, frame_idx)?;
+        let frame = &self.frames[frame_idx];
+        if let Some(mask_layer) = frame.layers.iter().find(|l| l.kind == LayerKind::PlayerColorMask)
+        {
+            // Mask layers carry a 2-byte header and inherit the main layer's
+            // geometry (they correspond pixel-for-pixel to the main graphics).
+            let main = frame.layers.iter().find(|l| l.kind == LayerKind::Main);
+            let main_geom = main
+                .and_then(|m| read_geom(data, m.data_range.start))
+                .ok_or(DecodeError::Truncated { frame: frame_idx, detail: "main geom" })?;
+            let mask = decode_mask_layer(data, mask_layer.data_range.start, &main_geom)
+                .ok_or(DecodeError::Truncated { frame: frame_idx, detail: "playercolor" })?;
+            apply_player_color(&mut canvas, &mask, palette);
+        }
+        Ok(canvas)
+    }
 }
 
 /// A decoded layer positioned within the frame canvas.
@@ -346,6 +374,104 @@ fn decode_color_layer(data: &[u8], off: usize) -> Option<PlacedLayer> {
         }
     }
     Some(PlacedLayer { x1: g.x1, y1: g.y1, image })
+}
+
+/// A single-channel layer decode: per-pixel mask value, with `covered` marking
+/// which pixels were drawn (vs skipped/transparent).
+struct ScalarLayer {
+    x1: u16,
+    y1: u16,
+    width: u32,
+    height: u32,
+    value: Vec<u8>,
+    covered: Vec<bool>,
+}
+
+/// Decode a BC4 mask layer (damage / player-colour). These carry only a 2-byte
+/// header and reuse the main layer's geometry (`main`), so the command array
+/// starts 2 bytes after the content-length prefix.
+fn decode_mask_layer(data: &[u8], off: usize, main: &LayerGeom) -> Option<ScalarLayer> {
+    // 2-byte header: flag1, unknown.
+    let commands_at = off + 4 + 2;
+    let (x1, y1, width, height) = (main.x1, main.y1, main.width, main.height);
+    let n = (width as usize) * (height as usize);
+    let mut layer = ScalarLayer {
+        x1,
+        y1,
+        width,
+        height,
+        value: vec![0; n],
+        covered: vec![false; n],
+    };
+    if width == 0 || height == 0 {
+        return Some(layer);
+    }
+
+    let bw = width.div_ceil(4);
+    let bh = height.div_ceil(4);
+    let cmd_count = le_u16(data.get(commands_at..commands_at + 2)?, 0) as usize;
+    let cmds_start = commands_at + 2;
+    let blocks_start = cmds_start + cmd_count * 2;
+
+    let mut block_at = blocks_start;
+    let mut p: u32 = 0;
+    let total_blocks = bw * bh;
+    for c in 0..cmd_count {
+        let skip = *data.get(cmds_start + c * 2)? as u32;
+        let draw = *data.get(cmds_start + c * 2 + 1)? as u32;
+        p += skip;
+        for _ in 0..draw {
+            if p >= total_blocks {
+                break;
+            }
+            let block: &[u8; 8] = data.get(block_at..block_at + 8)?.try_into().ok()?;
+            block_at += 8;
+            let px = crate::dxt::decode_bc4(block);
+            place_block_scalar(&mut layer, &px, (p % bw) * 4, (p / bw) * 4);
+            p += 1;
+        }
+    }
+    Some(layer)
+}
+
+fn place_block_scalar(layer: &mut ScalarLayer, block: &crate::dxt::ScalarBlock, bx: u32, by: u32) {
+    for (i, &v) in block.iter().enumerate() {
+        let x = bx + (i as u32 % 4);
+        let y = by + (i as u32 / 4);
+        if x >= layer.width || y >= layer.height {
+            continue;
+        }
+        let o = (y * layer.width + x) as usize;
+        layer.value[o] = v;
+        layer.covered[o] = true;
+    }
+}
+
+/// Recolour the canvas pixels covered by the player-colour mask to the ramp
+/// colour at each pixel's mask value, keeping the main layer's alpha.
+fn apply_player_color(canvas: &mut Image, mask: &ScalarLayer, palette: &crate::palette::Palette) {
+    for y in 0..mask.height {
+        for x in 0..mask.width {
+            let mo = (y * mask.width + x) as usize;
+            if !mask.covered[mo] {
+                continue;
+            }
+            let cx = u32::from(mask.x1) + x;
+            let cy = u32::from(mask.y1) + y;
+            if cx >= canvas.width || cy >= canvas.height {
+                continue;
+            }
+            let co = ((cy * canvas.width + cx) * 4) as usize;
+            // Only recolour where the sprite is actually drawn.
+            if canvas.rgba[co + 3] == 0 {
+                continue;
+            }
+            let rgb = palette.get(mask.value[mo]);
+            canvas.rgba[co] = rgb[0];
+            canvas.rgba[co + 1] = rgb[1];
+            canvas.rgba[co + 2] = rgb[2];
+        }
+    }
 }
 
 /// Write a decoded 4×4 RGBA block into `image` at pixel (`bx`,`by`), clipping to
@@ -547,6 +673,53 @@ mod tests {
         assert!((img.opaque_fraction() - 0.5).abs() < 1e-9);
         assert_eq!(&img.rgba[0..4], &[0, 0, 0, 0]); // top-left transparent
         assert_eq!(&img.rgba[16..20], &[255, 255, 255, 255]); // pixel (4,0) opaque
+    }
+
+    #[test]
+    fn player_color_mask_recolors_main_pixels() {
+        use crate::palette::Palette;
+
+        // Main layer: 4×4, one opaque white BC1 block.
+        let bc1 = [0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
+        let mut main = Vec::new();
+        for v in [0u16, 0, 4, 4] {
+            main.extend_from_slice(&v.to_le_bytes()); // x1,y1,x2,y2
+        }
+        main.push(0); // flag1
+        main.push(0); // unknown
+        main.extend_from_slice(&1u16.to_le_bytes()); // 1 command
+        main.push(0); // skip
+        main.push(1); // draw
+        main.extend_from_slice(&bc1);
+
+        // Player-colour mask: 2-byte header, one BC4 block of constant value 100.
+        let bc4 = [100u8, 100, 0, 0, 0, 0, 0, 0]; // all indices 0 → value 100
+        let mut mask = Vec::new();
+        mask.push(0); // flag1
+        mask.push(0); // unknown
+        mask.extend_from_slice(&1u16.to_le_bytes()); // 1 command
+        mask.push(0); // skip
+        mask.push(1); // draw
+        mask.extend_from_slice(&bc4);
+
+        // frame_type 0x11 = main (0x01) + playercolor (0x10).
+        let sld = build(4, &[(4, 4, 0, 0, 0x11, 0, &[(0x01, &main), (0x10, &mask)])]);
+        let parsed = Sld::parse(&sld).expect("parses");
+
+        // Palette where index 100 is a distinctive colour.
+        let mut pal_text = String::from("JASC-PAL\n0100\n256\n");
+        for i in 0..256 {
+            if i == 100 {
+                pal_text.push_str("10 20 30\n");
+            } else {
+                pal_text.push_str("0 0 0\n");
+            }
+        }
+        let palette = Palette::parse(&pal_text).expect("palette");
+
+        let img = parsed.decode_frame_with_player(&sld, 0, &palette).expect("decodes");
+        // The white main pixels under the mask become the palette colour.
+        assert_eq!(&img.rgba[0..4], &[10, 20, 30, 255]);
     }
 
     #[test]

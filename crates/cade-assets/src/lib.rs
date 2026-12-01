@@ -6,4 +6,5 @@
 #![forbid(unsafe_code)]
 
 pub mod dxt;
+pub mod palette;
 pub mod sld;

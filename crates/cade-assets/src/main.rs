@@ -22,7 +22,8 @@ fn main() -> ExitCode {
     };
     match mode.as_str() {
         "sld" if rest.len() == 1 => dump(&rest[0]),
-        "render" if rest.len() == 3 => render(&rest[0], &rest[1], &rest[2]),
+        "render" if rest.len() == 3 => render(&rest[0], &rest[1], &rest[2], None),
+        "render" if rest.len() == 4 => render(&rest[0], &rest[1], &rest[2], Some(&rest[3])),
         "verify" if rest.len() == 1 => verify(Path::new(&rest[0])),
         _ => {
             eprintln!("{USAGE}");
@@ -31,9 +32,9 @@ fn main() -> ExitCode {
     }
 }
 
-const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets render <file.sld> <frame> <out.png>\n  cade-assets verify <dir>";
+const USAGE: &str = "usage:\n  cade-assets sld    <file.sld>\n  cade-assets render <file.sld> <frame> <out.png> [playercolor.pal]\n  cade-assets verify <dir>";
 
-fn render(path: &str, frame_arg: &str, out: &str) -> ExitCode {
+fn render(path: &str, frame_arg: &str, out: &str, pal_path: Option<&str>) -> ExitCode {
     let Ok(frame_idx) = frame_arg.parse::<usize>() else {
         eprintln!("frame index must be a number, got {frame_arg:?}");
         return ExitCode::from(2);
@@ -52,7 +53,23 @@ fn render(path: &str, frame_arg: &str, out: &str) -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let image = match sld.decode_frame(&data, frame_idx) {
+    let palette = match pal_path {
+        Some(p) => match std::fs::read_to_string(p).map_err(|e| e.to_string()).and_then(|t| {
+            cade_assets::palette::Palette::parse(&t).map_err(|e| e.to_string())
+        }) {
+            Ok(pal) => Some(pal),
+            Err(e) => {
+                eprintln!("{p}: {e}");
+                return ExitCode::FAILURE;
+            }
+        },
+        None => None,
+    };
+    let decoded = match &palette {
+        Some(pal) => sld.decode_frame_with_player(&data, frame_idx, pal),
+        None => sld.decode_frame(&data, frame_idx),
+    };
+    let image = match decoded {
         Ok(img) => img,
         Err(e) => {
             eprintln!("{path}: {e}");
