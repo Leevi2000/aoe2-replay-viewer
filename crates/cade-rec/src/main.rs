@@ -22,6 +22,8 @@ fn main() -> ExitCode {
 
     match mode.as_str() {
         "summary" if !rest.is_empty() => summary(rest),
+        "players" if rest.len() == 1 => players(&rest[0]),
+        "timeline" if rest.len() == 1 => timeline(&rest[0]),
         "verify" if rest.len() == 1 => verify(Path::new(&rest[0])),
         _ => {
             eprintln!("{USAGE}");
@@ -30,7 +32,7 @@ fn main() -> ExitCode {
     }
 }
 
-const USAGE: &str = "usage:\n  cade-rec summary <file>...\n  cade-rec verify <dir>";
+const USAGE: &str = "usage:\n  cade-rec summary  <file>...\n  cade-rec players  <file>\n  cade-rec timeline <file>\n  cade-rec verify   <dir>";
 
 fn summary(paths: &[String]) -> ExitCode {
     let mut failed = false;
@@ -82,6 +84,82 @@ fn summary(paths: &[String]) -> ExitCode {
         }
     }
     if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS }
+}
+
+fn load(path: &str) -> Result<Replay, String> {
+    let data = std::fs::read(path).map_err(|e| e.to_string())?;
+    Replay::parse(&data).map_err(|e| e.to_string())
+}
+
+fn players(path: &str) -> ExitCode {
+    let r = match load(path) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("{path}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let a = match r.analyze() {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("{path}: body: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    println!("{path}  ({:.1} min)", a.duration_ms as f64 / 60_000.0);
+    println!("  player   actions    APM   eAPM   ages");
+    for p in &a.players {
+        let ages: Vec<String> = ["Feudal", "Castle", "Imperial"]
+            .iter()
+            .filter_map(|name| p.age_up_ms.get(*name).map(|&ms| format!("{}@{}", &name[..1], clock(ms))))
+            .collect();
+        let resigned = p.resigned_ms.map(|ms| format!("  resigned@{}", clock(ms))).unwrap_or_default();
+        println!(
+            "  {:>6}   {:>7}   {:>4.0}   {:>4.0}   {}{resigned}",
+            p.player_id,
+            p.actions,
+            p.apm(a.duration_ms),
+            p.eapm(a.duration_ms),
+            ages.join(" "),
+        );
+    }
+    ExitCode::SUCCESS
+}
+
+/// Format milliseconds as `m:ss`.
+fn clock(ms: u64) -> String {
+    format!("{}:{:02}", ms / 60_000, (ms % 60_000) / 1000)
+}
+
+fn timeline(path: &str) -> ExitCode {
+    use cade_rec::analysis::EventKind;
+    let r = match load(path) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("{path}: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let a = match r.analyze() {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("{path}: body: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    println!("{path}  ({} events)", a.events.len());
+    for e in &a.events {
+        let desc = match &e.kind {
+            EventKind::AgeUp(age) => format!("age up → {}", age.name()),
+            EventKind::Research { technology_id } => format!("research tech {technology_id}"),
+            EventKind::Build { building_id } => format!("build {building_id}"),
+            EventKind::Make { unit_id } => format!("make unit {unit_id}"),
+            EventKind::Queue { unit_id, amount } => format!("queue {amount}× unit {unit_id}"),
+            EventKind::Resign => "resign".to_string(),
+        };
+        println!("  {:>6}  P{}  {desc}", clock(e.time_ms), e.player_id);
+    }
+    ExitCode::SUCCESS
 }
 
 fn verify(dir: &Path) -> ExitCode {

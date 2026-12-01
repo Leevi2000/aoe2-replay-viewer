@@ -14,7 +14,10 @@
 
 #![forbid(unsafe_code)]
 
+pub mod action;
+pub mod analysis;
 pub mod body;
+pub mod command;
 pub mod container;
 
 use body::{Body, Operation};
@@ -48,6 +51,7 @@ impl From<container::Error> for Error {
 #[derive(Debug)]
 pub struct Replay {
     header: Vec<u8>,
+    body: Vec<u8>,
     summary: Summary,
 }
 
@@ -98,9 +102,22 @@ impl Replay {
     /// Parse a whole `.aoe2record` from memory.
     pub fn parse(data: &[u8]) -> Result<Self, Error> {
         let container = Container::split(data)?;
-        let body_bytes = &data[container.body_start..];
-        let summary = summarise(body_bytes).map_err(Error::Body)?;
-        Ok(Self { header: container.header, summary })
+        let body = data[container.body_start..].to_vec();
+        let summary = summarise(&body).map_err(Error::Body)?;
+        Ok(Self { header: container.header, body, summary })
+    }
+
+    /// Run the per-player / timeline analysis over the operation body.
+    ///
+    /// Separate from [`Replay::summary`] because it is heavier (it decodes every
+    /// command body) and not every caller needs it.
+    pub fn analyze(&self) -> Result<analysis::Analysis, body::Error> {
+        analysis::analyze(&self.body)
+    }
+
+    /// The raw operation body (from `header_len` to EOF).
+    pub fn body_bytes(&self) -> &[u8] {
+        &self.body
     }
 
     /// The save-version string, e.g. `"VER 9.4"`.
