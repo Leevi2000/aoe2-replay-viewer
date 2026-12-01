@@ -94,10 +94,12 @@ replaced by `cade-rec` as the data backbone.
   damage-mask compositing, the "reuse previous frame" flag (animation
   in-between frames), and shadow-intensity tuning.
 - **SLD animal/shadow frame variant** — the ~3% that fail structural parse.
-- **unit/graphic → sprite-file mapping** — the renderer needs unit id → which
-  `.sld` to draw (via the dat's graphics). A verifiable data-plumbing step.
+- **unit/graphic → sprite-file mapping** — **DONE**: `cade-assets::sprites`
+  (unit id → `.sld`), 2205/2642 units; CLI `render-unit`.
 - **The renderer + UI** (wgpu + egui, rewind) — the big remaining epic toward
-  full parity. Best done interactively (GPU window, visual iteration).
+  full parity. Best done interactively (GPU window, visual iteration). All the
+  pieces it needs now exist: replay parse + positions, sprite decode + player
+  colour, and unit→sprite resolution.
 - **Header player struct** (names, civs, map) — fragile/version-sensitive;
   player *names* extract cleanly via the `60 0a` string marker, civs do not.
 
