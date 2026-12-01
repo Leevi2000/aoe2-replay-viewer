@@ -21,6 +21,20 @@ pub struct Analysis {
     pub players: Vec<PlayerStats>,
     /// Build-order / tech events in chronological order, across all players.
     pub events: Vec<Event>,
+    /// Building foundations placed, with map coordinates and time — the basis
+    /// for the map view. Chronological.
+    pub placements: Vec<Placement>,
+}
+
+/// A building placed on the map at a known position and time.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Placement {
+    pub time_ms: u64,
+    pub player_id: i8,
+    pub building_id: u32,
+    /// Map coordinates (tiles) from the Build command.
+    pub x: f32,
+    pub y: f32,
 }
 
 /// Aggregate command stats for one player.
@@ -94,6 +108,7 @@ pub fn analyze(body_bytes: &[u8]) -> Result<Analysis, crate::body::Error> {
     let mut now_ms: u64 = 0;
     let mut players: BTreeMap<i8, PlayerStats> = BTreeMap::new();
     let mut events: Vec<Event> = Vec::new();
+    let mut placements: Vec<Placement> = Vec::new();
 
     for op in Body::new(body_bytes) {
         let op = match op {
@@ -119,6 +134,15 @@ pub fn analyze(body_bytes: &[u8]) -> Result<Analysis, crate::body::Error> {
                         stats.effective_actions += 1;
                     }
                     record_event(&mut events, &mut players, now_ms, pid, &cmd);
+                    if let Command::Build { building_id, x, y, .. } = cmd {
+                        placements.push(Placement {
+                            time_ms: now_ms,
+                            player_id: pid,
+                            building_id,
+                            x,
+                            y,
+                        });
+                    }
                 }
             }
             Operation::Tail { .. } => break,
@@ -130,6 +154,7 @@ pub fn analyze(body_bytes: &[u8]) -> Result<Analysis, crate::body::Error> {
         duration_ms: now_ms,
         players: players.into_values().collect(),
         events,
+        placements,
     })
 }
 

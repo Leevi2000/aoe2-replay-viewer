@@ -33,6 +33,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cade-render"
+version = "0.1.0"
+dependencies = [
+ "cade-assets",
+ "cade-rec",
+ "png",
+]
+
+[[package]]
 name = "cade-wire"
 version = "0.1.0"
 

@@ -1,0 +1,18 @@
+[package]
+name = "cade-render"
+description = "Compose a map view of an AoE2:DE replay from decoded sprites"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cade-rec = { path = "../cade-rec" }
+cade-assets = { path = "../cade-assets" }
+png = "0.17"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-render"
+path = "src/main.rs"
