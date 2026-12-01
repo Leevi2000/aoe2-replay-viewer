@@ -76,19 +76,28 @@ replaced by `cade-rec` as the data backbone.
   world-time matches sync-duration within 1 tick across 161/161 files. CLI:
   `summary`, `players`, `timeline`. (Decoded ids verified: villager 83, house
   70, mill 562.)
-- `crates/cade-assets` SLD — **done (structural)**: parses header/frames/layers
-  for all DE sprites; 97.1% of the 7743 `.sld` files walk to exact EOF, the rest
-  catalogued (a zero-byte file + an uncharacterised animal/shadow frame variant).
-  CLI: `sld`, `verify`.
+- `crates/cade-assets` SLD — **done (structural + pixel decode)**: parses
+  header/frames/layers (97.1% of 7743 sprites to exact EOF) **and** decodes
+  pixels — BC1/BC4 blocks + command arrays, compositing main + player-colour
+  (JASC-PAL ramps) + shadow to RGBA/PNG. Batch-validated: 663/700 random sprites
+  pixel-decode frame 0 cleanly; failures are the known frame variant or
+  shadow-only frame-0 sprites. Visually verified (docs/sld-samples/). CLI: `sld`,
+  `render [palette]`, `verify`.
 
 ### Open next steps (need a decision or are larger)
 
 - **id → name mapping** — **DONE**: parsed `AoE2DE.dat` (via genieutils) +
   strings file into bundled tables; timelines now read in names. See
   `crates/cade-rec/data/README.md` and `tools/datdump/`.
-- **SLD pixel decode** (DXT1/DXT4 + 4×4 block command arrays) — the next chunk
-  of the renderer; needs visual verification, so best done interactively.
+- **SLD pixel decode** — **DONE** (BC1/BC4 + command arrays + main/player-colour/
+  shadow compositing, visually verified). Remaining SLD polish: ??? and
+  damage-mask compositing, the "reuse previous frame" flag (animation
+  in-between frames), and shadow-intensity tuning.
 - **SLD animal/shadow frame variant** — the ~3% that fail structural parse.
+- **unit/graphic → sprite-file mapping** — the renderer needs unit id → which
+  `.sld` to draw (via the dat's graphics). A verifiable data-plumbing step.
+- **The renderer + UI** (wgpu + egui, rewind) — the big remaining epic toward
+  full parity. Best done interactively (GPU window, visual iteration).
 - **Header player struct** (names, civs, map) — fragile/version-sensitive;
   player *names* extract cleanly via the `60 0a` string marker, civs do not.
 
