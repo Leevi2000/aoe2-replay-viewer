@@ -53,41 +53,71 @@ pub struct Options<'a> {
     pub size: u32,
 }
 
-/// Render the map. Returns an RGBA image, or an error string on fatal I/O.
-pub fn render_map(placements: &[Placement], opts: &Options) -> Result<Image, String> {
-    let mut canvas = Image { width: opts.size, height: opts.size, rgba: background(opts.size) };
+/// A map renderer with a persistent sprite/palette cache, so repeated renders
+/// (e.g. scrubbing a timeline) only decode each building once.
+pub struct MapRenderer {
+    cache: SpriteCache,
+    /// Projection is fixed to the *full* set of placements so the map doesn't
+    /// jump around as buildings appear while scrubbing.
+    projection: Option<(Projection, u32)>,
+}
 
-    let visible: Vec<&Placement> =
-        placements.iter().filter(|p| p.time_ms <= opts.up_to_ms).collect();
-    if visible.is_empty() {
-        return Ok(canvas);
+impl MapRenderer {
+    pub fn new(graphics_dir: &Path, palettes_dir: &Path) -> Self {
+        Self { cache: SpriteCache::new(graphics_dir, palettes_dir), projection: None }
     }
 
-    let projection = fit_projection(&visible, opts.size);
+    /// Fix the projection to the full placement set and image size. Call once
+    /// up front (with every placement) so scrubbing keeps a stable camera.
+    pub fn fit_to(&mut self, all_placements: &[Placement], size: u32) {
+        let refs: Vec<&Placement> = all_placements.iter().collect();
+        if !refs.is_empty() {
+            self.projection = Some((fit_projection(&refs, size), size));
+        }
+    }
 
-    let mut cache = SpriteCache::new(opts.graphics_dir, opts.palettes_dir);
-
-    // Painter's order: sort by projected y so farther (higher on screen)
-    // buildings draw first and nearer ones overlap them.
-    let mut order: Vec<&Placement> = visible;
-    order.sort_by(|a, b| {
-        let ay = projection.project(a.x, a.y).1;
-        let by = projection.project(b.x, b.y).1;
-        ay.total_cmp(&by)
-    });
-
-    for p in order {
-        let Some(sprite) = cache.get(p.building_id, p.player_id) else {
-            continue; // unmapped building or missing sprite — skip
+    /// Render the buildings placed at or before `up_to_ms`.
+    pub fn render(&mut self, placements: &[Placement], up_to_ms: u64, size: u32) -> Image {
+        let mut canvas = Image { width: size, height: size, rgba: background(size) };
+        let projection = match self.projection {
+            Some((p, s)) if s == size => p,
+            _ => {
+                let refs: Vec<&Placement> = placements.iter().collect();
+                if refs.is_empty() {
+                    return canvas;
+                }
+                let p = fit_projection(&refs, size);
+                self.projection = Some((p, size));
+                p
+            }
         };
-        let (sx, sy) = projection.project(p.x, p.y);
-        // Anchor the sprite by its hotspot at the tile's screen position.
-        let ox = sx - sprite.hotspot_x as f32;
-        let oy = sy - sprite.hotspot_y as f32;
-        blit_over(&mut canvas, &sprite.image, ox.round() as i32, oy.round() as i32);
-    }
 
-    Ok(canvas)
+        let mut order: Vec<&Placement> =
+            placements.iter().filter(|p| p.time_ms <= up_to_ms).collect();
+        // Painter's order: farther (smaller projected y) first.
+        order.sort_by(|a, b| {
+            projection.project(a.x, a.y).1.total_cmp(&projection.project(b.x, b.y).1)
+        });
+
+        for p in order {
+            let Some(sprite) = self.cache.get(p.building_id, p.player_id) else {
+                continue;
+            };
+            let (sx, sy) = projection.project(p.x, p.y);
+            let ox = sx - sprite.hotspot_x as f32;
+            let oy = sy - sprite.hotspot_y as f32;
+            blit_over(&mut canvas, &sprite.image, ox.round() as i32, oy.round() as i32);
+        }
+        canvas
+    }
+}
+
+/// Render the map in one shot (CLI convenience). For repeated renders, use
+/// [`MapRenderer`].
+pub fn render_map(placements: &[Placement], opts: &Options) -> Result<Image, String> {
+    let mut r = MapRenderer::new(opts.graphics_dir, opts.palettes_dir);
+    r.fit_to(placements, opts.size);
+    Ok(r.render(placements, opts.up_to_ms, opts.size))
 }
 
 fn background(size: u32) -> Vec<u8> {

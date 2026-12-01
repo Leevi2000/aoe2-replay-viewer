@@ -1,0 +1,20 @@
+[package]
+name = "cade-app"
+description = "Native replay viewer: scrubbable map + per-player stats (egui/wgpu)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cade-rec = { path = "../cade-rec" }
+cade-render = { path = "../cade-render" }
+cade-assets = { path = "../cade-assets" }
+eframe = { version = "0.31", default-features = false, features = ["wgpu", "default_fonts", "wayland", "x11"] }
+egui = "0.31"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cade-app"
+path = "src/main.rs"
